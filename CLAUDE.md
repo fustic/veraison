@@ -34,3 +34,6 @@
   draws through `app/src/map/WineMap.tsx` (MapLibre Native) and `WineMap.web.tsx` (MapLibre GL
   JS) with the same props and the shared paint in `layers.ts`; never import
   `@maplibre/maplibre-react-native` elsewhere. Change a layer's look in `layers.ts` so both match.
+- The web page's HTML (head tags, Google Analytics) is `app/public/index.html`, Expo's template
+  with `%WEB_TITLE%`/`%LANG_ISO_CODE%` placeholders. With `web.output: "single"` expo-router's
+  `+html.tsx` is ignored, so don't add one.
