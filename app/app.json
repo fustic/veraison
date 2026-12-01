@@ -9,7 +9,8 @@
     "icon": "./assets/icon.png",
     "ios": {
       "bundleIdentifier": "com.fustic.veraison",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
       "package": "com.fustic.veraison",
@@ -33,11 +34,21 @@
         "expo-build-properties",
         {
           "ios": {
-            "enableSceneSupport": true
+            "enableSceneSupport": true,
+            "useFrameworks": "dynamic"
           }
         }
       ],
       "@maplibre/maplibre-react-native",
+      "@react-native-firebase/app",
+      [
+        "@react-native-firebase/analytics",
+        {
+          "ios": {
+            "withoutAdIdSupport": true
+          }
+        }
+      ],
       "expo-status-bar",
       [
         "@react-native-google-signin/google-signin",

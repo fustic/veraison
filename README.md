@@ -146,6 +146,18 @@ The Account screen opens from the chip at the top of Today.
   then cannot sign the app. Install it (and add the button) once the membership is active.
 - Security rules: `app/firestore.rules`. Deploy with `npx firebase-tools deploy --only firestore:rules`.
 
+### Analytics
+
+- Web: Google Analytics (gtag.js, `G-FWCJPF0DED`) in `app/public/index.html`, the page template
+  `expo export` uses with `web.output: "single"`. In-app navigation counts as page views.
+- iOS: Firebase Analytics via `@react-native-firebase/app` and `/analytics`, configured from
+  `app/GoogleService-Info.plist` (`ios.googleServicesFile` in `app.json`). `app/src/analytics.ts`
+  logs a screen view per route pattern (`/grape/[id]`); `analytics.web.ts` is a no-op. The
+  Firebase SDK needs `useFrameworks: "dynamic"` (expo-build-properties). No advertising ID
+  (`withoutAdIdSupport`), so no tracking prompt. Data only arrives once the Firebase project is
+  linked to Google Analytics (Firebase console › Project settings › Integrations).
+- The `firebase` JS SDK (auth, Firestore) is a separate package and does no analytics.
+
 ### First-run checklist (milestone 1: the map test)
 
 1. The app opens on **Today** without the "Could not open your notes database" screen.

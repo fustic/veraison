@@ -2,6 +2,7 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useScreenTracking } from '../analytics';
 import { DataProvider } from '../data/DataProvider';
 import { SyncProvider } from '../sync/SyncProvider';
 import { colors, fonts } from '../theme';
@@ -11,6 +12,7 @@ import { colors, fonts } from '../theme';
 export const unstable_settings = { initialRouteName: '(tabs)' };
 
 export default function RootLayout() {
+  useScreenTracking();
   const [loaded, error] = useFonts({
     [fonts.regular]: require('../../assets/fonts/IBMPlexSans-Regular.ttf'),
     [fonts.medium]: require('../../assets/fonts/IBMPlexSans-Medium.ttf'),
