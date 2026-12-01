@@ -3,7 +3,8 @@
 // and missed, your recurring pattern, and your note itself.
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { confirmAction } from '../../confirm';
 import type { Aroma } from '../../../../core/src/content.ts';
 import { gridColumn } from '../../../../core/src/compare.ts';
 import { checkAlcohol, explainGuess } from '../../../../core/src/explain.ts';
@@ -76,18 +77,11 @@ export default function NoteScreen() {
   const kicker = [note.labelText?.toUpperCase(), note.reveal ? 'REVEALED' : 'NOT REVEALED YET', when.toUpperCase()].filter(Boolean).join(' · ');
 
   const openReveal = () => router.push({ pathname: '/note/reveal/[id]', params: { id: note.id } });
-  const remove = () =>
-    Alert.alert('Delete this note?', undefined, [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Delete',
-        style: 'destructive',
-        onPress: async () => {
-          await deleteTastingNote(db, note.id, deps);
-          router.back();
-        },
-      },
-    ]);
+  const remove = async () => {
+    if (!(await confirmAction({ title: 'Delete this note?', action: 'Delete' }))) return;
+    await deleteTastingNote(db, note.id, deps);
+    router.back();
+  };
 
   // Rows for the comparison: fields the profile has a range for (tannin only for reds).
   const rows = revealed ? STRUCTURE_FIELDS.filter((f) => revealed.structure[f] && (f !== 'tannin' || note.wineType === 'red')) : [];

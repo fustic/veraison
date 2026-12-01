@@ -4,7 +4,8 @@
 // else is kept as free text.
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { confirmAction } from '../../../confirm';
 import { Text, TextInput } from '../../../Text';
 import { COUNTRIES, matchRevealToProfile, regionCountry } from '../../../../../core/src/reveal.ts';
 import { checkAlcohol } from '../../../../../core/src/explain.ts';
@@ -157,18 +158,11 @@ export default function RevealScreen() {
     router.back();
   };
 
-  const remove = () =>
-    Alert.alert('Remove the reveal?', 'Your tasting note stays; only what the wine was is cleared.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Remove',
-        style: 'destructive',
-        onPress: async () => {
-          if (note) await saveReveal(db, note.id, null, null, deps);
-          router.back();
-        },
-      },
-    ]);
+  const remove = async () => {
+    if (!(await confirmAction({ title: 'Remove the reveal?', message: 'Your tasting note stays; only what the wine was is cleared.', action: 'Remove' }))) return;
+    if (note) await saveReveal(db, note.id, null, null, deps);
+    router.back();
+  };
 
   if (!note) return <View style={styles.screen} />;
 

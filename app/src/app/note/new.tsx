@@ -2,7 +2,8 @@
 // screen draft. A sticky bar jumps between sections; aromas are picture tiles.
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { confirmAction } from '../../confirm';
 import { Text, TextInput } from '../../Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { checkConclusions, complexityFromAromas, suggestQuality } from '../../../../core/src/coach.ts';
@@ -83,10 +84,9 @@ export default function NewNote() {
 
   const exit = () => {
     if (!dirty) return router.back();
-    Alert.alert('Discard this note?', 'Nothing has been saved yet.', [
-      { text: 'Keep tasting', style: 'cancel' },
-      { text: 'Discard', style: 'destructive', onPress: () => router.back() },
-    ]);
+    void confirmAction({ title: 'Discard this note?', message: 'Nothing has been saved yet.', action: 'Discard', cancel: 'Keep tasting' }).then(
+      (ok) => ok && router.back(),
+    );
   };
 
   const save = async () => {
