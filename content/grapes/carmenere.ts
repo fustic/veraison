@@ -28,6 +28,7 @@ export default {
     { factor: 'Fully ripe', effect: 'soft tannin, ripe fruit', result: 'plump black fruit with a peppery, herbal edge' },
     { factor: 'Late ripening; needs the warmest, sunniest sites', effect: 'under-ripe it is overtly herbaceous', result: 'good examples balance black fruit and herbs, full body, often high tannin' },
     { factor: 'Native to Bordeaux but now rare there', effect: 'planted widely in Chile', result: 'seen as a Chilean speciality' },
+    { factor: 'Picked under-ripe', effect: 'pungent green bell pepper and tomato leaf', result: 'needs the sunniest, warmest Central Valley sites' },
   ],
   lookAlikes: [
     { grapeId: 'grape:merlot', tell: 'Merlot rarely has Carmenère’s green pepper and black-pepper spice.' },

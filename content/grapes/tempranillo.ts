@@ -35,6 +35,8 @@ export default {
     { factor: 'Toro: hot, dry', effect: 'very ripe grapes', result: 'powerful, high-alcohol, tannic reds' },
     { factor: 'Fermented alone, often semi-carbonic', effect: 'fresh strawberry fruit, soft tannin', result: 'Joven: an increasingly popular early-drinking style' },
     { factor: 'Best where sea or altitude tempers summer heat', effect: 'keeps its medium acidity', result: 'hot sites without a big day–night range give flabby wine' },
+    { factor: 'Genérico (in Rioja) or Joven', effect: 'little or no oak', result: 'young, fruity, primary wine' },
+    { factor: 'Long ageing (Reserva, Gran Reserva)', effect: 'only for grapes with enough flavour, acid and tannin', result: 'weaker wines go stale; producers may skip Gran Reserva in poor years' },
   ],
   lookAlikes: [
     { grapeId: 'grape:sangiovese', tell: 'Sangiovese has higher acidity, sour cherry and tomato leaf; no coconut.' },
@@ -54,6 +56,7 @@ export default {
     { regionId: 'region:au-heathcote', styleLevel: 3, style: 'Shows promise.', producers: [] },
     { regionId: 'region:ar-maipu', styleLevel: 3, style: 'Old vines in eastern Maipú.', producers: [] },
     { regionId: 'region:ar-uco-valley', styleLevel: 3, style: 'Flourishes at altitude.', producers: [] },
+    { regionId: 'region:es-catalunya', styleLevel: 3, style: 'High volumes, from simple and fruity to powerful and oaked.', producers: [] },
   ],
   alsoGrownIn: ['Valdepeñas', 'Alentejo (Aragonez)', 'Argentina', 'Australia'],
   verified: false,

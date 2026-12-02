@@ -35,6 +35,7 @@ export default {
     { factor: 'Large old botti or small new barriques', effect: 'little oak flavour, or vanilla and spice', result: 'traditional and modern styles' },
     { factor: 'Blended with Cabernet and Merlot (Super Tuscans)', effect: 'more colour, body and black fruit', result: 'international-style IGT Toscana' },
     { factor: 'Bottle age', effect: 'primary fruit fades', result: 'meaty, gamey notes' },
+    { factor: 'Oak in Chianti Classico', effect: 'softens tannin, adds clove and cedar', result: 'meat and leather with bottle age' },
   ],
   lookAlikes: [
     { grapeId: 'grape:nebbiolo', tell: 'Nebbiolo is paler, more tannic and more perfumed (rose, tar).' },

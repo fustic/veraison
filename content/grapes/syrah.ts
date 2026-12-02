@@ -39,6 +39,9 @@ export default {
     { factor: 'Australia’s main grape; hot Hunter and warm Barossa', effect: 'full, intensely fruity, earthy or spicy; leather with age', result: 'some now restrained by gentler extraction; cooler Geelong and Heathcote give peppery wines' },
     { factor: 'Chile', effect: 'cool coast and north (Elqui) light and peppery', result: 'hot Colchagua dense and full' },
     { factor: 'South Africa', effect: 'rich, high alcohol, ripe black fruit, earthy or meaty in heat', result: 'peppery from cooler sites' },
+    { factor: 'Syrah or Shiraz on a New World label', effect: 'Syrah suggests the fresher, peppery style; Shiraz the riper, fuller one', result: 'a style clue outside France and Australia' },
+    { factor: 'Steep Northern Rhône slopes', effect: 'no machines, all handwork', result: 'expensive wines; flatter Crozes-Hermitage is mechanised and cheaper' },
+    { factor: 'Australia’s most planted grape', effect: 'much of it in warm inland vineyards', result: 'cheap South Eastern Australia brands; also sparkling red Shiraz' },
   ],
   lookAlikes: [
     { grapeId: 'grape:grenache', tell: 'Grenache is paler with red fruit, softer tannin and higher alcohol; Syrah is deep purple with black fruit and pepper.' },
@@ -48,13 +51,13 @@ export default {
     {
       regionId: 'region:fr-rhone-cote-rotie',
       styleLevel: 2,
-      style: 'Northern Rhône, steep south-facing slopes: medium to full body, black and blue berries, pepper; meat and leather after a few years.',
+      style: 'Northern limit for ripening Syrah; very steep, stony south-facing slopes: medium to full body, black and blue berries, pepper; meat and leather after a few years. Some producers co-ferment a little Viognier for floral lift.',
       producers: [],
     },
     {
       regionId: 'region:fr-rhone-hermitage',
       styleLevel: 3,
-      style: 'Northern Rhône hill of Hermitage: fuller and firmer, black fruit and pepper, long-lived.',
+      style: 'One steep south-facing hill: fuller and firmer, black fruit and pepper, long-lived.',
       producers: [],
     },
     {
@@ -105,6 +108,8 @@ export default {
     { regionId: 'region:za-stellenbosch', styleLevel: 4, style: 'Top-quality reds.', producers: [] },
     { regionId: 'region:za-robertson', styleLevel: 4, style: 'Excellent from limestone soils.', producers: [] },
     { regionId: 'region:nz-auckland', styleLevel: 3, style: 'Elegant, Rhône-like.', producers: [] },
+    { regionId: 'region:fr-languedoc-minervois', styleLevel: 4, style: 'Blended with Grenache and other southern grapes.', producers: [] },
+    { regionId: 'region:au-south-eastern-australia', styleLevel: 5, style: 'Warm inland fruit: soft, ripe, inexpensive brands.', producers: [] },
   ],
   alsoGrownIn: ['Chile', 'Washington State'],
   verified: false,

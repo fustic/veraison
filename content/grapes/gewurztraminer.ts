@@ -28,6 +28,8 @@ export default {
     { factor: 'Low acidity and a slight bitterness', effect: 'a touch of sweetness balances it', result: 'many are off-dry' },
     { factor: 'Dry autumns in Alsace', effect: 'late picking or noble rot', result: 'Vendanges Tardives and Sélection de Grains Nobles' },
     { factor: 'Pink-tinged skins', effect: 'some colour pick-up', result: 'golden wines; 14% abv is not unusual in Alsace' },
+    { factor: 'Unoaked, inert vessels', effect: 'nothing masks the perfume', result: 'pronounced rose, lychee and stone fruit' },
+    { factor: 'One of the Alsace grand cru varieties', effect: 'with Riesling and Pinot Gris', result: 'some of the region’s finest wines, dry to sweet' },
   ],
   lookAlikes: [
     { grapeId: 'grape:muscat', tell: 'Muscat is lighter and grapey; Gewurz is oilier with lychee and rose.' },

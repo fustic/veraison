@@ -26,6 +26,7 @@ export default {
     { factor: 'Some lees ageing', effect: 'texture', result: 'rounder, fuller examples' },
     { factor: 'Monção e Melgaço: sheltered, warmer', effect: 'riper grapes', result: 'fuller, more aromatic Alvarinho' },
     { factor: 'Vinho Verde Alvarinho: 100% Alvarinho from Monção e Melgaço', effect: 'riper than other Vinho Verde', result: '11.5–14% abv, more tropical fruit' },
+    { factor: 'Rías Baixas: Atlantic coast of north-west Spain', effect: 'cooler, wetter and cloudier than most of Spain', result: 'fresh, high-acid whites; mostly unoaked, sometimes a little lees contact for body' },
   ],
   lookAlikes: [{ grapeId: 'grape:sauvignon-blanc', tell: 'Sauvignon Blanc is grassy and herbaceous; Albariño is peachy and floral, with no green notes.' }],
   regions: [

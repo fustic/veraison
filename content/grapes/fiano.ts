@@ -24,6 +24,7 @@ export default {
     { factor: 'Thick skins, low yields', effect: 'concentrated flavour', result: 'waxy, medium to full body' },
     { factor: 'Hills around Avellino', effect: 'cool nights keep acidity', result: 'fresh but textured; gains honey and nuts with age' },
     { factor: 'Often made for early drinking; better examples oak-matured', effect: 'more texture and age-worthiness', result: 'stone fruit, melon and mango young; wax and honey with age' },
+    { factor: 'Lees contact or oak (some producers)', effect: 'bread, biscuit or smoke', result: 'fuller, more complex; others ferment in inert vessels' },
   ],
   lookAlikes: [{ grapeId: 'grape:greco', tell: 'Greco is leaner and more acidic; Fiano rounder and waxier.' }],
   regions: [{ regionId: 'region:it-campania-fiano-di-avellino', styleLevel: 3, style: 'Stone fruit, blossom, waxy texture; ages well.', producers: ['Mastroberardino'] }],

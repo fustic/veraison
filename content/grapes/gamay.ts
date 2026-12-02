@@ -28,13 +28,14 @@ export default {
     { factor: 'Early budding and ripening', effect: 'suits the moderate climate of Beaujolais', result: 'fragrant raspberry and cherry, low to medium tannin' },
     { factor: 'Vigorous: high yields if unmanaged', effect: 'dilute wine', result: 'yield control and poor granite soils make the best wines' },
     { factor: 'Crus: crushed-fruit fermentation, sometimes old large vats or some whole bunches', effect: 'more structure, little oak flavour', result: 'Morgon and Moulin-à-Vent age; Fleurie and Brouilly are lighter and more perfumed' },
+    { factor: 'Served lightly chilled', effect: 'emphasises fresh red fruit', result: 'most Beaujolais is drunk young; only some crus age' },
   ],
   lookAlikes: [{ grapeId: 'grape:pinot-noir', tell: 'Pinot is more savoury, with earth or forest floor and often oak spice; Gamay is juicier and purer.' }],
   regions: [
     {
       regionId: 'region:fr-beaujolais',
       styleLevel: 1,
-      style: 'Light, juicy and fruity; drink young. Beaujolais Nouveau is the extreme.',
+      style: 'Beaujolais AOC: mostly the flat, fertile, high-yielding south; the lightest, simplest wines. Beaujolais-Villages: sloped, well-drained sites in the north, more body and flavour. Drink young; Nouveau is the extreme.',
       producers: [],
     },
     {

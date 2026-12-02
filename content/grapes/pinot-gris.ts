@@ -32,6 +32,9 @@ export default {
     { factor: 'Old oak, lees contact, sometimes residual sugar', effect: 'texture and roundness', result: 'oily, rich Alsace style' },
     { factor: 'Pinot Grigio delle Venezie DOC (since 2017) covers Veneto, Friuli and Trentino', effect: 'replaces local IGTs for many producers', result: 'the usual label for volume Pinot Grigio' },
     { factor: 'Willamette Valley', effect: 'widely planted', result: 'fruity, dry style' },
+    { factor: 'Two styles from one grape', effect: 'high yields picked early vs low yields picked late', result: 'light, crisp pear and lemon (Grigio) or full, rich peach and mango (Gris)' },
+    { factor: 'Outside Italy and France the name hints at style', effect: 'Pinot Grigio = lighter, fresher; Pinot Gris = fuller, more complex', result: 'a useful label clue' },
+    { factor: 'Alsace Vendanges Tardives', effect: 'extra-ripe grapes', result: 'medium to sweet, honey and ginger with age' },
   ],
   lookAlikes: [
     { grapeId: 'grape:chardonnay', tell: 'Unoaked Chardonnay is similarly neutral; rich Pinot Gris is oilier, often off-dry, with ginger and honey.' },

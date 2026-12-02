@@ -40,6 +40,9 @@ export default {
     { factor: 'Napa valley sides vs floor', effect: 'more tannin, less richness on the slopes', result: 'mountain Cabernet is firmer; Rutherford gives power, Alexander Valley softness' },
     { factor: 'Chile’s most planted grape', effect: 'very ripe black fruit, often herbaceous', result: 'simple to premium; blended with Merlot, Carmenère or Syrah' },
     { factor: 'Australia', effect: 'darker, firmer and more acidic than Shiraz', result: 'blackcurrant and black cherry with toasty oak; Coonawarra adds mint and eucalyptus' },
+    { factor: 'Labels: Cru Bourgeois', effect: 'Médoc châteaux outside the 1855 classification', result: 'usually cheaper than classed growths; the best are very good and age' },
+    { factor: 'Cape Blend', effect: 'Cabernet and Merlot with Pinotage', result: 'South Africa’s signature red blend' },
+    { factor: 'Gentler extraction', effect: 'less tannin taken from the skins', result: 'fruity Cabernet to drink young (a Chilean success)' },
   ],
   lookAlikes: [
     { grapeId: 'grape:merlot', tell: 'Merlot is softer and plummier, with less acidity and gentler tannin.' },
@@ -73,7 +76,7 @@ export default {
     {
       regionId: 'region:au-coonawarra',
       styleLevel: 4,
-      style: 'Ripe blackcurrant and mint; varietal or blended, sometimes with Shiraz.',
+      style: 'Cloud cover and southerly breezes cool it: pronounced blackcurrant and mint, smoke and cedar from oak; ages for years; varietal or blended, sometimes with Shiraz.',
       producers: [],
     },
     {
@@ -118,6 +121,8 @@ export default {
     { regionId: 'region:au-frankland-river', styleLevel: 4, style: 'Deep colour.', producers: [] },
     { regionId: 'region:za-paarl', styleLevel: 4, style: 'Warmer, fuller.', producers: [] },
     { regionId: 'region:au-orange', styleLevel: 3, style: 'Structured, from altitude.', producers: [] },
+    { regionId: 'region:us-napa-calistoga', styleLevel: 5, style: 'Hottest end of Napa: some of the valley’s ripest, fullest Cabernet.', producers: [] },
+    { regionId: 'region:fr-pays-d-oc', styleLevel: 4, style: 'Warm, steady weather ripens it every year: varietal or blended with Merlot.', producers: [] },
   ],
   alsoGrownIn: ['South of France', 'Italy (with Sangiovese)', 'Spain (with Tempranillo)', 'Mendoza'],
   verified: false,

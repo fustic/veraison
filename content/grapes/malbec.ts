@@ -31,6 +31,7 @@ export default {
     { factor: 'Oak maturation for premium wines', effect: 'vanilla, chocolate, sweet spice', result: 'rich, plush style' },
     { factor: 'Argentina’s flagship; the world’s largest plantings', effect: 'deep colour, full body, black fruit, smooth tannin', result: 'premium wines in new oak; some now extracted gently for elegance' },
     { factor: 'Lower vs higher altitude', effect: 'fuller and richer vs fresher and more floral', result: 'regional styles across every province' },
+    { factor: 'Blended or varietal', effect: 'often with Cabernet Sauvignon and/or Merlot', result: 'varietal Malbec is just as common' },
   ],
   lookAlikes: [
     { grapeId: 'grape:cabernet-sauvignon', tell: 'Cabernet has firmer tannin, more acidity and blackcurrant with leafy notes; Malbec is plusher, with plum and violet.' },

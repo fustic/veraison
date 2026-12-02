@@ -36,6 +36,8 @@ export default {
     { factor: 'Ages quickly, with some notable exceptions', effect: 'high alcohol, early drinking', result: 'widely used for Spanish rosado' },
     { factor: 'Australia’s hot regions suit late ripeners', effect: 'old bush vines', result: 'depth and complexity in Barossa and McLaren Vale' },
     { factor: 'Cava rosé', effect: 'with Monastrell', result: 'fresh red-fruited sparkling' },
+    { factor: 'Simple Côtes du Rhône', effect: 'Grenache-led blends from the southern Rhône', result: 'medium body, red fruit, white pepper; Villages more concentrated' },
+    { factor: 'Old oak preferred by many producers', effect: 'protects delicate red fruit', result: 'with age: earth, meat, dried fruit' },
   ],
   lookAlikes: [
     { grapeId: 'grape:syrah', tell: 'Syrah is deeper in colour with black fruit, pepper and firmer tannin; Grenache is paler, redder and more alcoholic.' },
@@ -57,7 +59,7 @@ export default {
     {
       regionId: 'region:fr-rhone-chateauneuf-du-pape',
       styleLevel: 4,
-      style: 'Southern Rhône, its finest home. Blended with Syrah and Mourvèdre: full body, rich texture, concentrated spicy red fruit.',
+      style: 'Southern Rhône, its finest home. Large round stones store the day’s heat and release it at night, helping full ripeness. Blended with Syrah and Mourvèdre: full body, high alcohol, concentrated spicy red fruit; dried fruit, earth and meat with age.',
       producers: [],
     },
     {
@@ -90,6 +92,7 @@ export default {
     { regionId: 'region:es-toro', styleLevel: 2, style: 'A share in Joven wines.', producers: [] },
     { regionId: 'region:es-ribera-del-duero', styleLevel: 1, style: 'Mostly made into dry rosé.', producers: [] },
     { regionId: 'region:us-paso-robles', styleLevel: 3, style: 'Rhône blends on the cooler west side.', producers: [] },
+    { regionId: 'region:fr-languedoc-minervois', styleLevel: 3, style: 'Gives red fruit and body to blends with Syrah.', producers: [] },
   ],
   alsoGrownIn: ['Cariñena', 'Roussillon (Maury)', 'Spanish rosado'],
   verified: false,

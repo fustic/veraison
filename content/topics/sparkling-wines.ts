@@ -12,6 +12,7 @@ export default {
     {
       heading: 'Champagne: place and grapes',
       points: [
+        'Champagne (like Cava) need not state its PDO status on the label: you will not see “Appellation Champagne Contrôlée”.',
         'One appellation. Villages, not vineyards, carry cru status: 17 grand cru and 44 premier cru, with no stricter rules such as lower yields.',
         'Five main sub-regions: Montagne de Reims, Vallée de la Marne, Côte des Blancs (near Reims and Épernay), Côte de Sézanne (about 30 km south-west of Épernay), Côte des Bar (over 100 km south-east).',
         'Cool continental: winter freeze, spring frost, rain and cloud; even in hot years sugar stays low and acid high. Vineyards on slopes to reduce frost; chalk drains yet holds water.',
@@ -59,6 +60,7 @@ export default {
         'The grape was renamed Glera so that Prosecco names a protected place.',
         'Tank method: medium acid, green apple and melon; Brut, Extra Dry and Dry, usually a little sweeter than Champagne or Cava (fermentation stopped by chilling and filtering). Drink young.',
         'Since 2020, Prosecco DOC rosé: Glera with up to 15% Pinot Noir.',
+        'Sweet, low-alcohol, fully or lightly sparkling Moscato made by the Asti method is now popular worldwide.',
       ],
       links: ['region:it-piemonte-asti', 'region:it-veneto-prosecco', 'grape:glera', 'grape:muscat'],
     },

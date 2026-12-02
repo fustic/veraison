@@ -27,6 +27,7 @@ export default {
     { factor: 'Small new oak barrels for premium wines', effect: 'adds the tannin it lacks plus spice', result: 'richer, structured Barbera' },
     { factor: 'High yields', effect: 'dilute fruit with sharp acidity', result: 'quality depends on yield control' },
     { factor: 'Late ripening, medium to deep colour, low to medium tannin, high acidity', effect: 'red cherry and plum, sometimes black pepper', result: 'unoaked and fruity, or barrel-aged and spicy; the best age several years' },
+    { factor: 'Low to medium tannin', effect: 'approachable sooner than Nebbiolo', result: 'shorter ageing potential, even for the best' },
   ],
   lookAlikes: [
     { grapeId: 'grape:dolcetto', tell: 'Dolcetto is the opposite: lower acidity, more tannin.' },
