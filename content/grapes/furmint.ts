@@ -31,6 +31,8 @@ export default {
     { factor: 'Dry Furmint', effect: 'full, high acid, smoky-mineral', result: 'a growing dry style' },
     { factor: 'Young dry Furmint', effect: 'concentrated, high acid', result: 'apple when young, nuts and honey with age' },
     { factor: 'Blended with Hárslevelű (perfume) and Sárga Muskotály (aroma)', effect: 'extra fragrance', result: 'classic Tokaji blends' },
+    { factor: 'Puttonyos on the label', effect: 'a guide to sweetness', result: '6 puttonyos is sweeter than 5; most Aszú is one of the two' },
+    { factor: 'Long ageing in oak', effect: 'amber colour; primary, secondary and tertiary aromas together', result: 'apricot (fresh and dried), citrus, vanilla, smoke, caramel, nuts; full body, long finish' },
   ],
   lookAlikes: [
     { grapeId: 'grape:riesling', tell: 'Riesling is more floral and lighter in body.' },

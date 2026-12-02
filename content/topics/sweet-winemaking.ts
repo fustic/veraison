@@ -12,9 +12,10 @@ export default {
     {
       heading: 'Stopping the fermentation',
       points: [
-        'Fortification: grape spirit kills the yeast; changes the wine’s whole balance (see fortified wines).',
+        'Fortification: grape spirit takes the wine to about 15–20% abv, which kills the yeast and rules out refermentation (Port); changes the wine’s whole balance.',
         'High dose of SO₂ or chilling, then filter out the yeast. Keep yeast away afterwards or fermentation restarts.',
         'Used for premium German Kabinett and Spätlese, and sweet sparkling Asti.',
+        'Very fine filters can also remove the yeast mid-fermentation: White Zinfandel (medium-sweet, 8–10% abv) is made this way.',
         'Wines made this way are low in alcohol.',
       ],
       causes: [{ factor: 'Chilling or SO₂ mid-fermentation', effect: 'yeast stop with sugar left', result: 'sweet, low-alcohol wine' }],
@@ -24,6 +25,7 @@ export default {
       points: [
         'Süssreserve: unfermented grape juice (kept from fermenting by filtering or SO₂) added to a dry wine before bottling. Common for medium-sweet German wines.',
         'RCGM (rectified concentrated grape must) does the same job, often in high-volume inexpensive wines.',
+        'Or a dry wine is blended with a sweet one. Adding sweetness this way lets the winemaker set the exact level.',
       ],
     },
     {

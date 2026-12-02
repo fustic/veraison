@@ -1,4 +1,5 @@
-// Theory: winemaking basics. Drafted from general WSET Level 3 knowledge, in our own words.
+// Theory: winemaking basics. Drafted from general WSET Level 3 knowledge and the user's Level 2
+// notes (chapter 5), in our own words.
 // Check against the course book, then set verified: true.
 import type { Topic } from '../../core/src/content.ts';
 
@@ -14,6 +15,7 @@ export default {
         'Yeast turn sugar into alcohol, CO₂ and heat, plus aroma compounds.',
         'Ambient (wild) yeast can add complexity but are less predictable; cultured yeast are reliable and chosen for style.',
         'Fermentation stops when sugar runs out, alcohol gets too high (about 15–16%), temperature is too high or low, or the winemaker stops it.',
+        'Fermented to dryness, most wines end up between 11.5% and 16% abv: the more sugar in the grapes, the more alcohol.',
       ],
       causes: [{ factor: 'Ambient yeast', effect: 'many strains, slower start', result: 'more complex but riskier fermentation' }],
     },
@@ -36,10 +38,14 @@ export default {
         'Oak adds flavour (vanilla, toast, spice) and lets in a little oxygen, which softens tannin and adds complexity.',
         'Effect depends on size (small barriques 225 L give more), age (new gives most), toast level, and origin (French: subtle spice and toast; American: vanilla and coconut). Sizes run from the 225 L barrique to large foudres of 2,000 L or more; staves split and air-dried outdoors give gentler flavour than sawn, kiln-dried wood. Staves and chips in tanks are the cheap alternative.',
         'Oak staves or chips in tank are a cheap, quick way to add oak flavour without the oxygen effect.',
+        'Toasting: staves are bent over a fire; a longer, hotter toast gives more sweet spice and charred-wood notes.',
+        'A new barrel gives the most flavour (vanilla, coconut, charred wood, spice); after two or three fills it has little left to give.',
+        'Oak keeps wine in but lets a little air through: slow oxidation brings caramel, dried fruit and nutty notes and softens red tannins. It works faster in small barrels, where more of the wine touches wood; large vats are rarely used for oak flavour.',
       ],
       causes: [
         { factor: 'Small new oak barrels', effect: 'high wood-to-wine contact', result: 'strong vanilla, toast and spice' },
         { factor: 'American oak', effect: 'more lactones', result: 'vanilla and coconut (classic Rioja)' },
+        { factor: 'Slow oxygen through barrel walls', effect: 'gentle oxidation', result: 'softer tannins; caramel, dried fruit and nut notes' },
       ],
       links: ['region:es-rioja', 'grape:tempranillo'],
     },
@@ -48,7 +54,7 @@ export default {
       points: [
         'Lees are dead yeast; long contact adds texture and bready or creamy flavours; stirring (bâtonnage) strengthens the effect.',
         'Malolactic conversion: bacteria turn sharp malic acid into softer lactic acid, adding buttery notes. Standard for reds, a choice for whites.',
-        'Blending improves balance, complexity and consistency: varieties, sites, vintages, vessels.',
+        'Blending improves balance, complexity and consistency: varieties, sites, vintages, vessels. Brands blend each vintage so they taste the same every year.',
       ],
       causes: [{ factor: 'Malolactic conversion', effect: 'malic becomes lactic acid', result: 'softer acidity, buttery notes' }],
     },
@@ -56,11 +62,34 @@ export default {
       heading: 'Clarification, stabilisation and bottling',
       points: [
         'Clarification: settling and racking, fining (bentonite, egg white, gelatine, pea protein) to remove haze or harsh tannin, then filtration.',
+        'Some producers skip filtration (or other treatments), feeling it strips character; such wines may be slightly hazy.',
         'Depth filtration removes larger particles; surface (membrane) filtration can remove yeast and bacteria (sterile filtration).',
         'Tartrate stabilisation (chilling) stops harmless crystals forming in bottle; protein stabilisation (bentonite) stops haze in whites.',
         'Closures: natural cork lets in a little oxygen but can carry TCA (cork taint); screwcaps keep fruit fresh and avoid taint; synthetic corks are cheap but less airtight.',
       ],
       causes: [{ factor: 'Sterile filtration', effect: 'removes yeast and bacteria', result: 'needed for wines with residual sugar or no MLC' }],
+    },
+    {
+      heading: 'Storage, maturation and packaging',
+      points: [
+        'Most wine is stored for under a year, often only months, before bottling; flavours barely change.',
+        'Maturation means longer storage, usually in oak: primary fruit develops tertiary notes and tannins integrate.',
+        'Glass bottles are still the norm; bag-in-box, plastic bottles and cartons are the alternatives.',
+      ],
+    },
+    {
+      heading: 'Ageing in bottle',
+      points: [
+        'Most wines do not improve in bottle: fruit fades and vegetal notes take over.',
+        'Wines that age well have preserving structure (high acidity; sugar in sweet wines; tannin in reds) and, above all, enough flavour concentration to develop.',
+        'Whites: colour deepens from lemon to gold to amber; dried apricot, honey, nuts and spice appear.',
+        'Reds: colour fades from ruby to garnet to tawny and brown; tannins soften; fig, prune, meat, wet leaves, mushroom and leather appear. A deposit often forms, so old reds are decanted.',
+      ],
+      causes: [
+        { factor: 'High acidity, sugar or tannin plus concentrated fruit', effect: 'wine protected while flavours evolve', result: 'gains complexity for years or decades' },
+        { factor: 'Light, simple wine kept too long', effect: 'fruit fades', result: 'dull, vegetal wine' },
+      ],
+      links: ['topic:storage-service-and-food'],
     },
   ],
   verified: false,

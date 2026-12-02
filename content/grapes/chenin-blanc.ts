@@ -37,13 +37,16 @@ export default {
     { factor: 'South Africa’s most planted grape', effect: 'versatile', result: 'simple stone fruit at a basic level; old bush vines give concentration and texture; some barrel-fermented' },
     { factor: 'Swartland white blends', effect: 'with Marsanne, Roussanne, Grenache Blanc, Viognier', result: 'premium Cape white blends' },
     { factor: 'Sparkling Saumur and Vouvray', effect: 'high natural acidity', result: 'autolysis shows as smoky, toasty notes rather than bready ones' },
+    { factor: 'Grows in cool, moderate and warm climates', effect: 'flavour follows ripeness', result: 'apple and lemon, then peach, then pineapple and mango' },
+    { factor: 'South African high-volume brands (Western Cape)', effect: 'grapes from warm inland vineyards, often blended with Chardonnay', result: 'dry, medium body, peach and pineapple, sometimes vanilla from chips or staves' },
+    { factor: 'Blended with Viognier (some Cape producers)', effect: 'floral lift', result: 'refreshing, floral style' },
   ],
   lookAlikes: [
     { grapeId: 'grape:riesling', tell: 'Riesling is more floral and citrus; Chenin has apple, quince and a waxy, woolly note.' },
     { grapeId: 'grape:chardonnay', tell: 'Chardonnay has less acidity and no lanolin note.' },
   ],
   regions: [
-    { regionId: 'region:fr-loire-vouvray', styleLevel: 2, style: 'Sec to moelleux and sparkling, on tuffeau limestone; ages very well.', producers: ['Domaine Huet'] },
+    { regionId: 'region:fr-loire-vouvray', styleLevel: 2, style: 'Chenin only, every style: dry (fresh apple), Demi-Sec (off-dry to medium), sweet from extra-ripe or botrytised grapes (stone and tropical fruit), and sparkling. Usually unoaked; the best age into honey and dried fruit. On tuffeau limestone.', producers: ['Domaine Huet'] },
     { regionId: 'region:fr-loire-montlouis', styleLevel: 2, style: 'Across the river from Vouvray; similar range, a little lighter.', producers: [] },
     { regionId: 'region:fr-loire-savennieres', styleLevel: 3, style: 'Dry, intense, high acid; needs years.', producers: [] },
     { regionId: 'region:za-stellenbosch', styleLevel: 3, style: 'Ripe and fruity to oaked and textured.', producers: [] },

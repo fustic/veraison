@@ -14,6 +14,7 @@ export default {
       points: [
         'Black grapes ferment together with their skins to pick up colour, flavour and tannin.',
         'So pressing comes after fermentation, not before, and there are many more choices before, during and after it.',
+        'Order for red: crush, ferment on the skins, drain off the free-run wine, press the skins, mature, bottle. For white: crush, press, ferment, mature, bottle.',
         'Malolactic conversion is standard for reds; for whites it is a style choice.',
         'Nearly all fruit is destemmed and crushed first. Whole bunches are the exception (see below).',
       ],
