@@ -1463,6 +1463,7 @@ export const australia: Region[] = [
     why: [
       { factor: 'Narrow strip (1.5 × 15 km) of terra rossa over limestone, 400 km south-east of Adelaide', effect: 'free-draining', result: 'a unique site' },
       { factor: 'Antarctic-cooled sea and cloud cover', effect: 'moderate maritime climate', result: 'concentrated, structured Cabernet with cassis and eucalyptus or mint; ages very well' },
+      { factor: 'The tell of Coonawarra Cabernet', effect: '**mint**', result: 'with pronounced blackcurrant, and smoke and cedar from oak' },
     ],
     principalGrapes: ['grape:cabernet-sauvignon'],
     otherGrapes: ['grape:syrah', 'grape:merlot', 'grape:chardonnay'],
@@ -1501,6 +1502,7 @@ export const australia: Region[] = [
     radiusKm: 20,
     climate: { type: 'cool', influence: 'maritime' },
     why: [
+      { factor: 'One of the **coolest regions on the Australian mainland**, cooled by the Southern Ocean', effect: 'slow, long ripening', result: 'cool-climate Pinot Noir and Chardonnay' },
       { factor: 'North-east of Melbourne; cool to moderate, varied altitude and aspect', effect: 'many sites', result: 'Pinot Noir speciality: rich strawberry, plum and dark cherry, soft ripe tannin; excellent sparkling' },
       { factor: 'Warmer spots', effect: 'Chardonnay, Shiraz, Cabernet in a range of styles', result: 'never as full as from hotter regions' },
     ],

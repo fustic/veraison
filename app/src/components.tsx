@@ -42,13 +42,39 @@ export function Tag({ label, tint }: { label: string; tint?: boolean }) {
   );
 }
 
+/** Text with **key words** in bold wine colour (content marks what to remember this way). */
+export function Marked({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+        i % 2 ? (
+          <Text key={i} style={{ fontWeight: '700', color: colors.wine }}>
+            {part}
+          </Text>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 /** factor → effect → result card. */
 export function CauseCard({ factor, effect, result, tint }: { factor: string; effect: string; result?: string; tint?: boolean }) {
   return (
     <View style={[s.cause, tint && { backgroundColor: colors.wineTint, borderColor: colors.wineTint }]}>
       <Text style={s.causeText}>
-        <Text style={{ fontWeight: '600' }}>{factor}</Text> → {effect}
-        {result ? ` → ${result}` : ''}
+        <Text style={{ fontWeight: '600' }}>
+          <Marked text={factor} />
+        </Text>
+        {' → '}
+        <Marked text={effect} />
+        {result ? (
+          <>
+            {' → '}
+            <Marked text={result} />
+          </>
+        ) : null}
       </Text>
     </View>
   );

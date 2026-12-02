@@ -13,7 +13,7 @@ import { setStudyStatus } from '../../../../core/src/userdb/progress.ts';
 import { getSetting, setSetting } from '../../../../core/src/userdb/settings.ts';
 import { OFFLINE_STYLE, ONLINE_STYLE, WATER, type CountryProps, type RegionProps, type WineMapHandle } from '../../map/layers';
 import { WineMap } from '../../map/WineMap';
-import { GrapeLine, H1, Kicker, LayersLine, PrimaryButton, ThermoLine } from '../../components';
+import { GrapeLine, H1, Kicker, LayersLine, Marked, PrimaryButton, ThermoLine } from '../../components';
 import { useData } from '../../data/DataProvider';
 import countriesGeoJson from '../../generated/countries.geojson.json';
 import regionsGeoJson from '../../generated/regions.geojson.json';
@@ -551,8 +551,17 @@ function RegionSheet({ region, onRegion, onStudied }: { region: Region; onRegion
               <Kicker color={colors.wine}>WHY IT WORKS</Kicker>
               {region.why.map((w) => (
                 <Text key={w.factor} style={styles.body}>
-                  <Text style={{ fontWeight: '600' }}>{w.factor}</Text> → {w.effect}
-                  {w.result ? ` → ${w.result}` : ''}
+                  <Text style={{ fontWeight: '600' }}>
+                    <Marked text={w.factor} />
+                  </Text>
+                  {' → '}
+                  <Marked text={w.effect} />
+                  {w.result ? (
+                    <>
+                      {' → '}
+                      <Marked text={w.result} />
+                    </>
+                  ) : null}
                 </Text>
               ))}
             </View>
