@@ -315,6 +315,22 @@ export const usa: Region[] = [
     otherGrapes: ['grape:merlot', 'grape:zinfandel'],
   }),
   r({
+    id: 'region:us-santa-barbara-county',
+    name: 'Santa Barbara County',
+    parentId: 'region:us-central-coast',
+    level: 'district',
+    centroid: [-120.2, 34.7],
+    radiusKm: 35,
+    climate: { type: 'moderate', influence: 'maritime' },
+    why: [
+      { factor: 'Valleys run east–west, open to the Pacific', effect: 'sea breezes and fog are funnelled far inland from the west and south', result: 'cool for its latitude: Pinot Noir and Chardonnay without cooked flavours' },
+      { factor: 'Cooler near the coast, warmer further inland', effect: 'wide range of sites', result: 'Chardonnay from Côte de Beaune-like to riper and tropical with new oak' },
+    ],
+    principalGrapes: ['grape:pinot-noir', 'grape:chardonnay'],
+    otherGrapes: ['grape:syrah'],
+    labelTerms: ['Santa Barbara County (not an AVA; the AVAs inside it are Santa Maria Valley, Santa Ynez Valley and its sub-AVAs)'],
+  }),
+  r({
     id: 'region:us-santa-cruz-mountains',
     name: 'Santa Cruz Mountains',
     parentId: 'region:us-central-coast',
@@ -370,7 +386,7 @@ export const usa: Region[] = [
   r({
     id: 'region:us-santa-maria-valley',
     name: 'Santa Maria Valley',
-    parentId: 'region:us-central-coast',
+    parentId: 'region:us-santa-barbara-county',
     level: 'appellation',
     centroid: [-120.35, 34.95],
     radiusKm: 10,
@@ -381,7 +397,7 @@ export const usa: Region[] = [
   r({
     id: 'region:us-santa-ynez-valley',
     name: 'Santa Ynez Valley',
-    parentId: 'region:us-central-coast',
+    parentId: 'region:us-santa-barbara-county',
     level: 'appellation',
     centroid: [-120.1, 34.6],
     radiusKm: 18,
@@ -1073,12 +1089,27 @@ export const southAfrica: Region[] = [
       'Cap Classique (Méthode Cap Classique: at least 12 months on lees)',
     ],
   }),
+  r({
+    id: 'region:za-western-cape',
+    name: 'Western Cape',
+    parentId: 'region:za',
+    level: 'region',
+    centroid: [19.6, -33.7],
+    radiusKm: 180,
+    climate: { type: 'warm', influence: 'mediterranean' },
+    why: [
+      { factor: 'Holds almost all South Africa’s vineyards, from cool coastal districts to hot inland valleys', effect: 'grapes can be blended across the whole area', result: '“Western Cape” on high-volume brands, mostly from warm inland fruit' },
+      { factor: 'Cold Benguela current and south-easterly winds on the coast', effect: 'coastal districts much cooler than inland', result: 'quality wines come from named districts and wards' },
+    ],
+    principalGrapes: ['grape:chenin-blanc', 'grape:cabernet-sauvignon', 'grape:syrah', 'grape:sauvignon-blanc', 'grape:pinotage', 'grape:chardonnay'],
+    labelTerms: ['Wine of Origin Western Cape'],
+  }),
 
   // Coastal Region
   r({
     id: 'region:za-coastal-region',
     name: 'Coastal Region',
-    parentId: 'region:za',
+    parentId: 'region:za-western-cape',
     level: 'region',
     centroid: [18.8, -33.7],
     radiusKm: 70,
@@ -1199,7 +1230,7 @@ export const southAfrica: Region[] = [
   r({
     id: 'region:za-breede-river-valley',
     name: 'Breede River Valley',
-    parentId: 'region:za',
+    parentId: 'region:za-western-cape',
     level: 'region',
     centroid: [19.7, -33.75],
     radiusKm: 50,
@@ -1239,7 +1270,7 @@ export const southAfrica: Region[] = [
   r({
     id: 'region:za-cape-south-coast',
     name: 'Cape South Coast',
-    parentId: 'region:za',
+    parentId: 'region:za-western-cape',
     level: 'region',
     centroid: [19.5, -34.4],
     radiusKm: 60,
@@ -1320,6 +1351,22 @@ export const australia: Region[] = [
       'Regions: consistent qualities distinct from neighbours (Coonawarra, Clare Valley, Margaret River)',
       'Sub-regions: within one region; a region can sit in several zones (Eden Valley → Barossa → South Australia → South Eastern Australia)',
     ],
+  }),
+  r({
+    id: 'region:au-south-eastern-australia',
+    name: 'South Eastern Australia',
+    parentId: 'region:au',
+    level: 'region',
+    centroid: [145.5, -34.5],
+    radiusKm: 600,
+    climate: { type: 'warm', influence: 'continental' },
+    why: [
+      { factor: 'One GI covering the vineyards of New South Wales, Victoria, Tasmania and South Australia (and a little of Queensland)', effect: 'grapes can be blended from almost anywhere in the country’s south-east', result: 'the label of most high-volume Australian brands' },
+      { factor: 'Fruit mostly from warm, irrigated inland vineyards along the Murray', effect: 'high yields of ripe, fruity grapes', result: 'inexpensive Chardonnay and Shiraz; blending in cooler fruit or other varieties (Semillon) helps balance' },
+    ],
+    principalGrapes: ['grape:chardonnay', 'grape:syrah', 'grape:cabernet-sauvignon'],
+    otherGrapes: ['grape:semillon', 'grape:merlot'],
+    labelTerms: ['South Eastern Australia'],
   }),
   r({
     id: 'region:au-south-australia',

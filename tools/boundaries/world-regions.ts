@@ -23,6 +23,13 @@ export const WORLD: Record<string, Pick[]> = {
   'region:au-new-south-wales': [{ src: 'au-zone', state: 'NSW', exclude: ['Western Plains'] }],
   'region:au-western-australia': [{ src: 'au-zone', state: 'WA', exclude: ['Eastern Plains, Inland And North Of Western Australia', 'Central Western Australia'] }],
   'region:au-hunter-valley': [{ src: 'au-region', names: ['Hunter'] }],
+  // A multi-state GI: drawn as the vineyard zones of the states it covers (APPROXIMATE).
+  'region:au-south-eastern-australia': [
+    { src: 'au-zone', state: 'SA', exclude: ['Far North'] },
+    { src: 'au-zone', state: 'VIC' },
+    { src: 'au-zone', state: 'NSW', exclude: ['Western Plains'] },
+    { src: 'au-zone', state: 'TAS' },
+  ],
 
   // New Zealand (IPONZ GI register)
   'region:nz-canterbury': [{ src: 'nz', names: ['North_Canterbury'] }],
@@ -110,5 +117,5 @@ export const WORLD: Record<string, Pick[]> = {
 // their parts), and every outline built from municipalities in countries that have official GIs.
 const OFFICIAL = ['region:au-', 'region:nz-', 'region:cl-', 'region:ar-'];
 export const isApproximate = (id: string) =>
-  id.startsWith('region:za-') || id.startsWith('region:ca-') || (id in WORLD && !OFFICIAL.some((p) => id.startsWith(p))) || id === 'region:nz-auckland';
+  id.startsWith('region:za-') || id.startsWith('region:ca-') || (id in WORLD && !OFFICIAL.some((p) => id.startsWith(p))) || id === 'region:nz-auckland' || id === 'region:au-south-eastern-australia';
 export const APPROXIMATE = new Set(Object.keys(WORLD).filter(isApproximate));

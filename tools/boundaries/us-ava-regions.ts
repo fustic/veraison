@@ -5,6 +5,8 @@
 
 export const AVA_FOR_REGION: Record<string, string[]> = {
   'region:us-sonoma': ['Northern Sonoma', 'Sonoma Coast', 'Sonoma Valley', 'Petaluma Gap'],
+  // A county, not an AVA: its two AVAs (the smaller ones lie inside Santa Ynez Valley).
+  'region:us-santa-barbara-county': ['Santa Maria Valley', 'Santa Ynez Valley'],
   'region:us-napa-stags-leap-district': ['Stags Leap District'],
   'region:us-napa-oakville': ['Oakville'],
   'region:us-napa-rutherford': ['Rutherford'],

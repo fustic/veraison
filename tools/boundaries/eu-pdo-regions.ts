@@ -78,6 +78,8 @@ export const PDO_FOR_REGION: Record<string, string[]> = {
 
   // South and east
   'region:fr-languedoc': ['Languedoc'],
+  // An IGP, so not in the PDO dataset: drawn as the PDOs of the same area (Languedoc and Roussillon).
+  'region:fr-pays-d-oc': ['Languedoc', 'Côtes du Roussillon', 'Collioure', 'Banyuls', 'Maury', 'Rivesaltes'],
   'region:fr-alsace': ['Alsace'],
 
   // Italy (Veneto has no single PDO for the whole region, so use its main ones)

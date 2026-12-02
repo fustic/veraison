@@ -55,6 +55,7 @@ export default {
     { regionId: 'region:us-central-valley', styleLevel: 1, style: 'Inexpensive blending wine.', producers: [] },
     { regionId: 'region:za-paarl', styleLevel: 3, style: 'Most planted white.', producers: [] },
     { regionId: 'region:za-worcester', styleLevel: 1, style: 'Volume wine, much distilled.', producers: [] },
+    { regionId: 'region:za-western-cape', styleLevel: 4, style: 'High-volume brands from warm inland vineyards, often with Chardonnay: dry, medium body, peach and pineapple, sometimes oak chips.', producers: [] },
   ],
   alsoGrownIn: ['Anjou (sparkling Saumur)', 'California', 'Argentina'],
   verified: false,

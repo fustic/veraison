@@ -96,7 +96,7 @@ export default {
     { regionId: 'region:au-tasmania', styleLevel: 3, style: 'Cool, fresh.', producers: [] },
     { regionId: 'region:fr-bordeaux', styleLevel: 1, style: 'Bordeaux AOC: fresh grass and green apple; varietal or blended with Sémillon.', producers: [] },
     { regionId: 'region:fr-bordeaux-graves', styleLevel: 3, style: 'Blended with Sémillon, the best oak-matured: more concentrated, ages into honey and nuts.', producers: [] },
-    { regionId: 'region:fr-languedoc', styleLevel: 4, style: 'Pays d’Oc IGP from high, cooler sites: dry, high acid, passion fruit and grass.', producers: [] },
+    { regionId: 'region:fr-pays-d-oc', styleLevel: 4, style: 'From high, cooler sites: dry, high acid, passion fruit and grass.', producers: [] },
     { regionId: 'region:cl-central-valley', styleLevel: 4, style: 'Larger and warmer: from cheap brands to very good wines.', producers: [] },
   ],
   alsoGrownIn: ['Styria (Austria)', 'Friuli', 'Elgin (South Africa)', 'Washington State'],

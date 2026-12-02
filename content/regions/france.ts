@@ -1138,6 +1138,22 @@ export const france: Region[] = [
 
   // ── South of France: Languedoc, Roussillon, Provence ────────────────────────
   r({
+    id: 'region:fr-pays-d-oc',
+    name: 'Pays d’Oc IGP',
+    parentId: 'region:fr',
+    level: 'region',
+    centroid: [3.1, 43.4],
+    radiusKm: 110,
+    climate: { type: 'warm', influence: 'mediterranean' },
+    why: [
+      { factor: 'France’s largest IGP, covering Languedoc and Roussillon', effect: 'far looser rules than the AOCs: international varieties allowed and named on the label', result: 'most of the region’s varietal wine, mostly high volume' },
+      { factor: 'Warm, dry Mediterranean climate', effect: 'ripe, fruity grapes; cooler, higher sites for fresher varieties', result: 'ripe Chardonnay (peach, pineapple, banana); Sauvignon Blanc from altitude' },
+    ],
+    principalGrapes: ['grape:chardonnay', 'grape:merlot', 'grape:cabernet-sauvignon', 'grape:syrah', 'grape:sauvignon-blanc'],
+    otherGrapes: ['grape:grenache', 'grape:viognier'],
+    labelTerms: ['Pays d’Oc IGP'],
+  }),
+  r({
     id: 'region:fr-languedoc',
     name: 'Languedoc',
     parentId: 'region:fr',
