@@ -2,13 +2,14 @@
 // grapes and regions it mentions, with your progress at the end.
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { setCheckedAgainstBook, setStudyStatus, type StudyStatus } from '../../../../core/src/userdb/progress.ts';
+import { setStudyStatus, type StudyStatus } from '../../../../core/src/userdb/progress.ts';
 import { Box, CauseCard, H1, H2, Kicker } from '../../components';
 import { useData, useMarkSeen } from '../../data/DataProvider';
 import { prettyId } from '../../names';
 import { Pill } from '../../tasting/parts';
 import { Text } from '../../Text';
 import { colors } from '../../theme';
+import { BookCheck } from '../../BookCheck';
 
 export default function TopicScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -89,14 +90,7 @@ export default function TopicScreen() {
             <Pill key={s} small label={s.charAt(0).toUpperCase() + s.slice(1)} on={status?.status === s} onPress={() => update(() => setStudyStatus(db, topic.id, s, deps))} />
           ))}
         </View>
-        <View style={styles.wrap}>
-          <Pill
-            small
-            label={status?.checkedAgainstBook ? '✓ Checked against my book' : 'Checked against my book'}
-            on={!!status?.checkedAgainstBook}
-            onPress={() => update(() => setCheckedAgainstBook(db, topic.id, !status?.checkedAgainstBook, deps))}
-          />
-        </View>
+        <BookCheck id={topic.id} />
         {!topic.verified ? <Text style={styles.muted}>Draft from your notes. Fix anything that differs from your book in content/topics.</Text> : null}
       </View>
     </ScrollView>

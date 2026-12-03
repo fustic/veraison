@@ -20,6 +20,7 @@
       }
     },
     "plugins": [
+      "./plugins/withoutPushEntitlement",
       [
         "expo-router",
         {

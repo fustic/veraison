@@ -2,13 +2,32 @@
 // the answer history, and links from a question to the page it is about.
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { buildQuestionBank, usable } from '../../core/src/quiz.ts';
+import { buildQuestionBank, usable, type QuestionSpec } from '../../core/src/quiz.ts';
 import { getReviews, type Review } from '../../core/src/userdb/reviews.ts';
 import { useData, type Content } from './data/DataProvider';
+import regionsGeoJson from './generated/regions.geojson.json';
+
+type RegionFeature = { properties: { id: string; placeholder?: boolean; approximate?: boolean; bbox?: [number, number, number, number] | null } };
+
+// Map questions only for regions drawn with a real outline: a placeholder circle or a rough
+// shape would make "which region is this?" a guess.
+const outlined = new Map(
+  (regionsGeoJson as unknown as { features: RegionFeature[] }).features
+    .filter((f) => !f.properties.placeholder && !f.properties.approximate)
+    .map((f) => [f.properties.id, f.properties.bbox ?? null] as const),
+);
+
+let cached: { content: Content; bank: QuestionSpec[] } | null = null;
+
+/** The question bank for the current content (built once; it takes a moment). */
+export function questionBank(content: Content): QuestionSpec[] {
+  if (cached?.content !== content) cached = { content, bank: buildQuestionBank(content, { outlined }).filter(usable) };
+  return cached.bank;
+}
 
 export function useQuizData() {
   const { db, content, statuses, dataVersion } = useData();
-  const bank = useMemo(() => buildQuestionBank(content).filter(usable), [content]);
+  const bank = useMemo(() => questionBank(content), [content]);
   const [reviews, setReviews] = useState<Map<string, Review> | null>(null);
   const reload = useCallback(() => {
     void getReviews(db).then(setReviews);

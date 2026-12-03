@@ -1,8 +1,10 @@
 import { Tabs } from 'expo-router';
 import { GrapesIcon, MapIcon, StudyIcon, TasteIcon, TodayIcon } from '../../TabIcons';
+import { useReminderRefresh } from '../../exam';
 import { colors, fonts } from '../../theme';
 
 export default function TabsLayout() {
+  useReminderRefresh();
   return (
     <Tabs
       screenOptions={{

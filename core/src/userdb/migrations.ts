@@ -161,6 +161,10 @@ export const MIGRATIONS: readonly string[] = [
   /* 6: a small thumbnail of the label photo (about 10 kB) for the notes list */ `
   ALTER TABLE tasting_note_photo ADD COLUMN thumb TEXT;
   `,
+  /* 7: a problem you found when checking an entry against your book (free text). It
+     lives on the status row, so it syncs with it. */ `
+  ALTER TABLE content_status ADD COLUMN book_issue TEXT;
+  `,
 ];
 
 export async function migrate(db: Db): Promise<{ from: number; to: number }> {

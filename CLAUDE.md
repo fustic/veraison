@@ -37,3 +37,6 @@
 - The web page's HTML (head tags, Google Analytics) is `app/public/index.html`, Expo's template
   with `%WEB_TITLE%`/`%LANG_ISO_CODE%` placeholders. With `web.output: "single"` expo-router's
   `+html.tsx` is ignored, so don't add one.
+- Daily reminders are local notifications (`app/src/reminders.ts`, no-op `reminders.web.ts`).
+  expo-notifications adds the push entitlement on prebuild; `app/plugins/withoutPushEntitlement.js`
+  removes it again (push needs a paid account), so keep that plugin first in `app.json`.

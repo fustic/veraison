@@ -8,9 +8,27 @@
 // same fact comes back with different neighbours. Spec ids are stable (they name the fact
 // being tested), which is what the answer history in review_card keys on.
 
-import type { CauseCard, ContentBundle, Grape, Region } from './content.ts';
+import type { CauseCard, ContentBundle, Grape, Region, WineProfile } from './content.ts';
+import { FIELD_LABELS, label, STRUCTURE_FIELDS, type StructureField } from './sat.ts';
+import { scoreProfile } from './scorer.ts';
 
-export type QuestionKind = 'authored' | 'principal-grape' | 'grape-region' | 'parent-region' | 'synonym' | 'grape-traits' | 'label-term' | 'cause' | 'written';
+export type QuestionKind =
+  | 'authored'
+  | 'principal-grape'
+  | 'grape-region'
+  | 'parent-region'
+  | 'synonym'
+  | 'grape-traits'
+  | 'label-term'
+  | 'cause'
+  | 'written'
+  /** Which region is outlined on the map? */
+  | 'map'
+  /** A tasting description (SAT terms): which wine is it? */
+  | 'sat';
+
+/** Kinds that drill a skill rather than theory: their own quizzes, not the mock exam. */
+export const SKILL_KINDS: ReadonlySet<QuestionKind> = new Set(['map', 'sat']);
 
 export interface McSpec {
   id: string;
@@ -29,6 +47,8 @@ export interface McSpec {
   area: string;
   /** Written by hand (content/questions/) rather than generated. */
   authored?: boolean;
+  /** A region id to draw above the question (map questions). */
+  picture?: string;
 }
 
 export interface WrittenPoint {
@@ -92,7 +112,26 @@ const causeAnswer = (c: CauseCard) => plain(c.result ? `${c.effect} → ${c.resu
 
 const uniq = <T>(xs: Iterable<T>) => [...new Set(xs)];
 
-export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
+export interface BankOptions {
+  /**
+   * Regions with a real outline on the map (not a placeholder or rough shape), with the
+   * outline's bounding box [west, south, east, north] when known: only these get map
+   * questions, and a region whose box mostly overlaps the answer's is never a wrong answer
+   * (it would sit inside the outline, or the outline inside it).
+   */
+  outlined?: ReadonlyMap<string, readonly [number, number, number, number] | null>;
+}
+
+type Box = readonly [number, number, number, number];
+/** Shared area of two boxes as a share of the smaller one, 0–1. */
+function overlapShare(a: Box, b: Box): number {
+  const w = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]));
+  const h = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const area = (x: Box) => Math.max(1e-9, (x[2] - x[0]) * (x[3] - x[1]));
+  return (w * h) / Math.min(area(a), area(b));
+}
+
+export function buildQuestionBank(content: ContentBundle, opts: BankOptions = {}): QuestionSpec[] {
   const regions = new Map(content.regions.map((r) => [r.id, r]));
   const grapes = new Map(content.grapes.map((g) => [g.id, g]));
   const children = new Map<string, Region[]>();
@@ -336,7 +375,105 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
       });
     }
   }
+
+  // I. Which region is outlined? Wrong answers are other outlined regions of the same
+  // country and level, its neighbours under the same parent first.
+  if (opts.outlined) {
+    const outlined = opts.outlined;
+    for (const r of subRegions) {
+      if (!outlined.has(r.id)) continue;
+      const fam = new Set(family(r).map((x) => x.id));
+      const box = outlined.get(r.id);
+      const apart = (x: Region) => {
+        const b = outlined.get(x.id);
+        return !box || !b || overlapShare(box, b) < 0.8;
+      };
+      const others = subRegions.filter((x) => outlined.has(x.id) && !fam.has(x.id) && x.level === r.level && country(x) === country(r) && x.name !== r.name && apart(x));
+      if (others.length < 3) continue;
+      const siblings = others.filter((x) => x.parentId === r.parentId);
+      specs.push({
+        id: `q:map:${r.id}`,
+        kind: 'map',
+        format: 'mcq',
+        prompt: 'Which region is outlined on the map?',
+        correct: r.name,
+        pool: uniq([...siblings, ...others].map((x) => x.name)),
+        near: uniq(siblings.map((x) => x.name)).length,
+        explanation: `${[r, ...ancestors(r)].map((x) => x.name).join(' › ')}.`,
+        about: [r.id],
+        area: country(r).name,
+        picture: r.id,
+      });
+    }
+  }
+
+  // J. Tasting drills: a profile's typical structure and signature aromas, in SAT words.
+  // Wrong answers are wines of the same colour whose typical range rules the description
+  // out on at least one field (so an aroma-only difference never makes two answers right).
+  const aromaName = new Map(content.aromas.map((a) => [a.id, a.label]));
+  for (const p of content.profiles) {
+    const note = typicalNote(p);
+    const own = scoreProfile(note, p);
+    if (!own) continue;
+    const rivals = content.profiles
+      .filter((x) => x.id !== p.id && x.wineType === p.wineType && x.name !== p.name)
+      .map((x) => ({ x, m: scoreProfile(note, x)! }))
+      .filter(({ m }) => m && m.conflicts.length > 0 && m.score < own.score)
+      .sort((a, b) => b.m.score - a.m.score);
+    if (rivals.length < 3) continue;
+    const signature = Object.entries(p.aromas)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([id]) => aromaName.get(id) ?? '')
+      .filter(Boolean);
+    const words = satWords(p);
+    specs.push({
+      id: `q:sat:${p.id}`,
+      kind: 'sat',
+      format: 'mcq',
+      prompt: `A ${p.wineType === 'rose' ? 'rosé' : p.wineType} wine: ${words}${signature.length ? `; ${signature.join(', ')}` : ''}. Which is the most likely?`,
+      correct: p.name,
+      pool: rivals.map(({ x }) => x.name),
+      near: Math.min(6, rivals.length),
+      explanation: `${p.name}: ${words}.${signature.length ? ` Look for ${signature.join(', ')}.` : ''}`,
+      about: [p.regionId, ...p.grapeIds],
+      area: 'Tasting',
+    });
+  }
   return specs;
+}
+
+// Fields a drill describes, in the order of the SAT palate.
+const DRILL_FIELDS: StructureField[] = ['sweetness', 'acidity', 'tannin', 'alcohol', 'body'];
+
+function rangeWords(field: StructureField, [lo, hi]: readonly [number, number]): string {
+  const a = label(field, lo) ?? '';
+  const b = label(field, hi) ?? '';
+  return a === b ? a : `${a} to ${b}`;
+}
+
+function satWords(p: WineProfile): string {
+  return DRILL_FIELDS.filter((f) => p.structure[f] && (f !== 'tannin' || p.wineType === 'red'))
+    .map((f) => (f === 'sweetness' ? rangeWords(f, p.structure[f]!) : `${rangeWords(f, p.structure[f]!)} ${FIELD_LABELS[f]}`))
+    .join(', ');
+}
+
+/** A note in the middle of a profile's ranges with its signature aromas: what a drill describes. */
+function typicalNote(p: WineProfile) {
+  const mid = (f: StructureField) => {
+    const r = p.structure[f];
+    return r ? Math.floor((r[0] + r[1]) / 2) : null;
+  };
+  const v = Object.fromEntries(STRUCTURE_FIELDS.map((f) => [f, mid(f)])) as Record<StructureField, number | null>;
+  const aromaIds = Object.entries(p.aromas)
+    .filter(([, w]) => w >= 2)
+    .map(([id]) => id);
+  return {
+    wineType: p.wineType,
+    appearance: { clarity: null, intensity: v.appearanceIntensity, colour: null, observations: [] },
+    nose: { condition: null, intensity: v.noseIntensity, development: null, aromaIds },
+    palate: { sweetness: v.sweetness, acidity: v.acidity, tannin: v.tannin, alcohol: v.alcohol, body: v.body, flavourIntensity: v.flavourIntensity, finish: v.finish, aromaIds: null },
+  } as unknown as Parameters<typeof scoreProfile>[0];
 }
 
 /** Turns a spec into a question: three wrong answers drawn from the most plausible ones. */

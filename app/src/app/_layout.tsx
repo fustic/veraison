@@ -48,6 +48,9 @@ export default function RootLayout() {
             <Stack.Screen name="account" options={{ title: '' }} />
             <Stack.Screen name="topic/[id]" options={{ title: '' }} />
             <Stack.Screen name="quiz" options={{ title: '' }} />
+            <Stack.Screen name="exam" options={{ title: 'Exam' }} />
+            <Stack.Screen name="bookcheck" options={{ title: 'Book check' }} />
+            <Stack.Screen name="calibration" options={{ title: 'Calibration' }} />
             <Stack.Screen name="note/new" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }} />
             <Stack.Screen name="note/[id]" options={{ title: 'Note' }} />
             <Stack.Screen name="note/reveal/[id]" options={{ title: 'What was it?' }} />

@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { describeReveal } from '../../../../core/src/reveal.ts';
 import { SCALES } from '../../../../core/src/sat.ts';
 import { noteThumbs } from '../../../../core/src/userdb/photos.ts';
-import { Callout, H1, PrimaryButton } from '../../components';
+import { Callout, H1, LinkText, PrimaryButton } from '../../components';
 import { useData } from '../../data/DataProvider';
 import { useNotesAndPattern } from '../../data/usePattern';
 import { useSync } from '../../sync/SyncProvider';
@@ -42,6 +42,7 @@ export default function Notes() {
       </View>
 
       {pattern ? <Callout kicker={`PATTERN · ${pattern.bias.notes} ${pattern.wineType === 'red' ? 'RED' : 'REVEALED'} NOTES`}>{pattern.sentence}</Callout> : null}
+      {notes.some((n) => n.revealedProfileId) ? <LinkText label="Your tasting calibration →" onPress={() => router.push('/calibration')} /> : null}
 
       {loaded && notes.length === 0 ? (
         <View style={styles.empty}>

@@ -11,7 +11,7 @@ import {
   saveGuesses,
   saveTastingNote,
 } from '../src/userdb/notes.ts';
-import { coverage, getStatuses, markSeen, setBeenThere, setStudyStatus } from '../src/userdb/progress.ts';
+import { coverage, getStatuses, markSeen, setBeenThere, setBookIssue, setCheckedAgainstBook, setStudyStatus } from '../src/userdb/progress.ts';
 import { exportUserData, importUserData } from '../src/userdb/backup.ts';
 import { emptyNote } from '../src/sat.ts';
 
@@ -148,4 +148,20 @@ test('settings round-trip and overwrite', async () => {
   await setSetting(db, 'currency', 'CHF');
   await setSetting(db, 'currency', 'EUR');
   assert.equal(await getSetting(db, 'currency'), 'EUR');
+});
+
+test('a problem found against the book: stored, clears the check mark, and can be cleared', async () => {
+  const db = openNodeDb();
+  await migrate(db);
+  const deps = testDeps();
+  await setCheckedAgainstBook(db, 'region:it-veneto-amarone-della-valpolicella', true, deps);
+  await setBookIssue(db, 'region:it-veneto-amarone-della-valpolicella', '  Book says 14% minimum  ', deps);
+  await setBookIssue(db, 'q:question:italy-riserva-meaning', 'Answer differs', deps);
+  let s = await getStatuses(db);
+  assert.equal(s.get('region:it-veneto-amarone-della-valpolicella')?.bookIssue, 'Book says 14% minimum');
+  assert.equal(s.get('region:it-veneto-amarone-della-valpolicella')?.checkedAgainstBook, false);
+  assert.equal(s.get('q:question:italy-riserva-meaning')?.viewCount, 0);
+  await setBookIssue(db, 'region:it-veneto-amarone-della-valpolicella', ' ', deps);
+  s = await getStatuses(db);
+  assert.equal(s.get('region:it-veneto-amarone-della-valpolicella')?.bookIssue, null);
 });

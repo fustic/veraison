@@ -7,7 +7,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import type { Aroma, Grape, Ripeness, StructureRanges } from '../../../../core/src/content.ts';
 import { countryName, regionCountry } from '../../../../core/src/reveal.ts';
 import { SCALES, type StructureField } from '../../../../core/src/sat.ts';
-import { setCheckedAgainstBook, setStudyStatus, type StudyStatus } from '../../../../core/src/userdb/progress.ts';
+import { setStudyStatus, type StudyStatus } from '../../../../core/src/userdb/progress.ts';
 import { AromaTiles, Box, CauseCard, H1, H2, Kicker, LinkText, StepBar, Tag } from '../../components';
 import { useData, useMarkSeen } from '../../data/DataProvider';
 import { GrapeIcon } from '../../GrapeIcon';
@@ -15,6 +15,7 @@ import { prettyId, rangeWord } from '../../names';
 import { Pill, Segmented } from '../../tasting/parts';
 import { Text } from '../../Text';
 import { colors, fonts } from '../../theme';
+import { BookCheck } from '../../BookCheck';
 
 const FIELDS: { field: StructureField; label: string }[] = [
   { field: 'acidity', label: 'Acidity' },
@@ -84,10 +85,6 @@ export default function GrapeScreen() {
   const relatedTopics = (content.topics ?? []).filter((t) => t.sections.some((sec) => sec.links?.includes(grape.id)));
   const setStatus = async (s: StudyStatus) => {
     await setStudyStatus(db, grape.id, s, deps);
-    await refreshStatuses();
-  };
-  const toggleChecked = async () => {
-    await setCheckedAgainstBook(db, grape.id, !status?.checkedAgainstBook, deps);
     await refreshStatuses();
   };
 
@@ -280,9 +277,7 @@ export default function GrapeScreen() {
             <Pill key={s} small label={s.charAt(0).toUpperCase() + s.slice(1)} on={status?.status === s} onPress={() => setStatus(s)} />
           ))}
         </View>
-        <View style={styles.wrap}>
-          <Pill small label={status?.checkedAgainstBook ? '✓ Checked against my book' : 'Mark as checked against my book'} on={!!status?.checkedAgainstBook} onPress={toggleChecked} />
-        </View>
+        <BookCheck id={grape.id} />
         {!grape.verified ? <Text style={styles.small}>This entry is a draft. Fix anything that differs from your book in content/grapes.</Text> : null}
       </View>
     </ScrollView>

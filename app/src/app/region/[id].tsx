@@ -4,7 +4,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ancestry } from '../../../../core/src/mapnav.ts';
 import { countryName, regionCountry } from '../../../../core/src/reveal.ts';
-import { setBeenThere, setCheckedAgainstBook, setStudyStatus, type StudyStatus } from '../../../../core/src/userdb/progress.ts';
+import { setBeenThere, setStudyStatus, type StudyStatus } from '../../../../core/src/userdb/progress.ts';
 import { AromaIcon } from '../../AromaIcon';
 import { RegionMap } from '../../map/RegionMap';
 import { Box, CauseCard, H1, H2, Kicker, PrimaryButton, Tag } from '../../components';
@@ -13,6 +13,7 @@ import { prettyId } from '../../names';
 import { Pill } from '../../tasting/parts';
 import { Text } from '../../Text';
 import { colors } from '../../theme';
+import { BookCheck } from '../../BookCheck';
 
 export default function RegionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -170,15 +171,10 @@ export default function RegionScreen() {
             <Pill key={s} small label={s.charAt(0).toUpperCase() + s.slice(1)} on={status?.status === s} onPress={() => update(() => setStudyStatus(db, region.id, s, deps))} />
           ))}
         </View>
-        <View style={styles.wrap}>
-          <Pill
-            small
-            label={status?.checkedAgainstBook ? '✓ Checked against my book' : 'Checked against my book'}
-            on={!!status?.checkedAgainstBook}
-            onPress={() => update(() => setCheckedAgainstBook(db, region.id, !status?.checkedAgainstBook, deps))}
-          />
-          <Pill small label={status?.beenThere ? '✓ I have been there' : 'I have been there'} on={!!status?.beenThere} onPress={() => update(() => setBeenThere(db, region.id, !status?.beenThere, deps))} />
-        </View>
+        <BookCheck
+          id={region.id}
+          extra={<Pill small label={status?.beenThere ? '✓ I have been there' : 'I have been there'} on={!!status?.beenThere} onPress={() => update(() => setBeenThere(db, region.id, !status?.beenThere, deps))} />}
+        />
         {!region.verified ? <Text style={styles.muted}>This entry is a draft. Fix anything that differs from your book in content/regions.</Text> : null}
       </View>
     </ScrollView>

@@ -94,3 +94,19 @@ test('alcohol % maps onto the SAT alcohol steps', async () => {
   const { alcoholStep } = await import('../src/sat.ts');
   assert.deepEqual([10.5, 11, 13.9, 14, 15.5].map(alcoholStep), [0, 1, 1, 2, 2]);
 });
+
+test('calibration across revealed notes: guesses, fields and aromas', async () => {
+  const { calibrate } = await import('../src/calibration.ts');
+  const notes = [1, 2, 3].map((i) => {
+    const n = chiantiLikeNote();
+    n.palate.tannin = 2;
+    return { ...n, revealedProfileId: chianti.id, guesses: i === 1 ? [{ rank: 1, profileId: chianti.id }] : [{ rank: 1, profileId: 'profile:other' }, { rank: 2, profileId: chianti.id }] };
+  });
+  const c = calibrate([...notes, { ...chiantiLikeNote(), revealedProfileId: null, guesses: [] }], new Map([[chianti.id, chianti]]));
+  assert.equal(c.revealed, 3);
+  assert.equal(c.guessed, 3);
+  assert.equal(c.firstGuess, 1);
+  assert.equal(c.topThree, 3);
+  const tannin = c.fields[0]!;
+  assert.deepEqual(tannin, { field: 'tannin', rated: 3, inRange: 0, high: 0, low: 3, meanSteps: -1 });
+});

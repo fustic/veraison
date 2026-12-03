@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import * as content from '../../content/index.ts';
 import type { ContentBundle } from '../src/content.ts';
 import { buildQuestionBank, makeQuestion, rng, usable, type McSpec } from '../src/quiz.ts';
-import { missedSpecs, planQuiz, weakAreas } from '../src/quizplan.ts';
+import { MOCK_MCQ, MOCK_WRITTEN, missedSpecs, planQuiz, weakAreas } from '../src/quizplan.ts';
+import { dailyPlan, dueAt, readiness, validDate } from '../src/readiness.ts';
+import { sourceFor } from '../src/source.ts';
 import { migrate } from '../src/userdb/migrations.ts';
 import { getReviews, recordAnswer, schedule } from '../src/userdb/reviews.ts';
 import { bindAccount, pendingChanges } from '../src/userdb/sync.ts';
@@ -12,6 +14,9 @@ import { openNodeDb, testDeps } from './nodeDb.ts';
 const bundle: ContentBundle = { version: 'test', aromas: content.aromas, grapes: content.grapes, regions: content.regions, profiles: content.profiles, topics: content.topics, questions: content.questions };
 const bank = buildQuestionBank(bundle).filter(usable);
 const mcq = bank.filter((s): s is McSpec => s.format === 'mcq');
+// Map questions need outlines; in the tests every region with children or a parent counts.
+const outlined = new Map(bundle.regions.filter((r) => r.level !== 'country').map((r) => [r.id, null] as const));
+const fullBank = buildQuestionBank(bundle, { outlined }).filter(usable);
 
 test('the bank covers every kind of question, with unique ids', () => {
   assert.ok(bank.length > 1000, `only ${bank.length} questions`);
@@ -94,11 +99,74 @@ test('studied content is asked about before content not yet opened', () => {
   assert.ok(quiz.some((s) => s.about.includes(topic)));
 });
 
-test('a mock exam is 50 multiple-choice questions across all kinds', () => {
-  const quiz = planQuiz('mock', { bank, reviews: new Map(), studied: new Map(), now: '2026-12-03T12:00:00.000Z', count: 50, random: rng(9) });
-  assert.equal(quiz.length, 50);
-  assert.ok(quiz.every((s) => s.format === 'mcq'));
+test('a mock exam is the theory paper: 50 multiple-choice, then 4 written, no skill drills', () => {
+  const quiz = planQuiz('mock', { bank: fullBank, reviews: new Map(), studied: new Map(), now: '2026-12-03T12:00:00.000Z', count: MOCK_MCQ, random: rng(9) });
+  assert.equal(quiz.length, MOCK_MCQ + MOCK_WRITTEN);
+  assert.ok(quiz.slice(0, MOCK_MCQ).every((s) => s.format === 'mcq'));
+  assert.ok(quiz.slice(MOCK_MCQ).every((s) => s.format === 'written' && s.authored));
   assert.ok(new Set(quiz.map((s) => s.kind)).size >= 6);
+  assert.ok(!quiz.some((s) => s.kind === 'map' || s.kind === 'sat'));
+});
+
+test('map questions: outlined regions only, wrong answers from the same country', () => {
+  const maps = fullBank.filter((s): s is McSpec => s.kind === 'map');
+  assert.ok(maps.length > 100, `only ${maps.length} map questions`);
+  const regions = new Map(bundle.regions.map((r) => [r.id, r]));
+  const iso = (id: string) => id.split(':')[1]!.split('-')[0];
+  for (const s of maps) {
+    assert.ok(outlined.has(s.picture!), s.id);
+    assert.equal(regions.get(s.picture!)!.name, s.correct);
+    for (const n of s.pool) assert.ok(bundle.regions.some((r) => r.name === n && iso(r.id) === iso(s.picture!)), `${s.id}: ${n} is in another country`);
+  }
+  assert.ok(planQuiz('adaptive', { bank: fullBank, reviews: new Map(), studied: new Map(), now: '2026-12-03T12:00:00.000Z', count: 30, random: rng(3) }).every((s) => s.kind !== 'map' && s.kind !== 'sat'));
+  assert.ok(planQuiz('map', { bank: fullBank, reviews: new Map(), studied: new Map(), now: '2026-12-03T12:00:00.000Z', count: 10, random: rng(3) }).every((s) => s.kind === 'map'));
+});
+
+test('tasting drills: every wrong wine is ruled out by its structure', () => {
+  const drills = fullBank.filter((s): s is McSpec => s.kind === 'sat');
+  assert.ok(drills.length > 30, `only ${drills.length} drills`);
+  const byName = new Map(bundle.profiles.map((p) => [p.name, p]));
+  for (const s of drills) {
+    const right = byName.get(s.correct)!;
+    assert.ok(s.prompt.includes('acidity'), s.id);
+    for (const n of s.pool) {
+      const p = byName.get(n)!;
+      assert.equal(p.wineType, right.wineType, `${s.id}: ${n} is another colour`);
+      assert.notEqual(JSON.stringify(p.structure), JSON.stringify(right.structure), `${s.id}: ${n} has the same structure`);
+    }
+  }
+});
+
+test('readiness and the daily goal', () => {
+  const now = '2026-12-03T12:00:00.000Z';
+  const first = mcq[0]!;
+  const second = mcq[1]!;
+  const reviews = new Map([
+    [first.id, { cardId: first.id, ...schedule(undefined, 'good', now), updatedAt: now }],
+    [second.id, { cardId: second.id, ...schedule(undefined, 'again', now), updatedAt: now }],
+  ]);
+  const r = readiness(fullBank, reviews, now, '2026-12-03T00:00:00.000Z');
+  assert.equal(r.newToday, 2);
+  assert.equal(r.answered, 2);
+  assert.equal(r.solid, 1);
+  assert.equal(r.due, 1);
+  assert.equal(r.total, fullBank.filter((s) => s.kind !== 'map' && s.kind !== 'sat').length);
+  const plan = dailyPlan(r, '2026-12-14', new Date(2026, 11, 3, 9));
+  assert.equal(plan.daysLeft, 11);
+  assert.equal(plan.newPerDay, Math.ceil((r.unseen + 2) / 10));
+  assert.equal(plan.today, 1 + plan.newPerDay - 2);
+  assert.equal(dailyPlan(r, null, new Date()).daysLeft, null);
+  assert.ok(validDate('2027-02-28') && !validDate('2027-02-30') && !validDate('28.2.2027'));
+  assert.equal(dueAt(fullBank, reviews, '2026-12-03T12:11:00.000Z'), 1);
+  assert.equal(dueAt(fullBank, reviews, '2026-12-04T12:01:00.000Z'), 2);
+});
+
+test('the source line behind an answer', () => {
+  const recioto = bank.find((s) => s.id === 'q:question:italy-recioto-stays-sweet')!;
+  const src = sourceFor(recioto, bundle);
+  assert.ok(src && /Recioto/.test(src.line), JSON.stringify(src));
+  const withSource = bank.filter((s) => s.kind === 'authored' && sourceFor(s, bundle)).length;
+  assert.ok(withSource / bank.filter((s) => s.kind === 'authored').length > 0.9);
 });
 
 test('hand-written questions join the bank with their wrong answers', () => {

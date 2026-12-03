@@ -1,12 +1,18 @@
 // Which questions a quiz asks. Adaptive quizzes put questions you missed first, then ones
 // due again, then new questions about what you have studied and about your weakest areas.
-// A mock exam ignores the schedule and mirrors the paper: 50 multiple-choice questions
-// across every kind of question.
+// A mock exam ignores the schedule and mirrors the theory paper: 50 multiple-choice
+// questions, then 4 short written answers (25 marks each). Map and tasting drills are
+// skills with their own quizzes, so they stay out of the quick quiz and the mock.
 
-import type { QuestionKind, QuestionSpec } from './quiz.ts';
+import { SKILL_KINDS, type QuestionKind, type QuestionSpec } from './quiz.ts';
 import type { Review } from './userdb/reviews.ts';
 
-export type QuizMode = 'adaptive' | 'missed' | 'mock' | 'written';
+export type QuizMode = 'adaptive' | 'missed' | 'mock' | 'written' | 'map' | 'tasting';
+
+/** The theory paper: 50 multiple-choice questions (1 mark each) and 4 written (25 marks each). */
+export const MOCK_MCQ = 50;
+export const MOCK_WRITTEN = 4;
+export const WRITTEN_MARKS = 25;
 
 export interface PlanInput {
   bank: readonly QuestionSpec[];
@@ -51,7 +57,7 @@ export function missedSpecs(bank: readonly QuestionSpec[], reviews: ReadonlyMap<
 
 // Hand-written questions are closest to the exam, so they take a third of a mock paper
 // (as far as there are enough); the rest come from the generated kinds.
-const MOCK_MIX: Record<Exclude<QuestionKind, 'written'>, number> = {
+const MOCK_MIX: Partial<Record<QuestionKind, number>> = {
   authored: 0.34,
   cause: 0.22,
   'principal-grape': 0.14,
@@ -64,22 +70,35 @@ const MOCK_MIX: Record<Exclude<QuestionKind, 'written'>, number> = {
 
 export function planQuiz(mode: QuizMode, input: PlanInput): QuestionSpec[] {
   const { bank, reviews, studied, now, count, random } = input;
-  const mcq = bank.filter((s) => s.format === 'mcq');
+  const theory = bank.filter((s) => !SKILL_KINDS.has(s.kind));
+  const mcq = theory.filter((s) => s.format === 'mcq');
 
   if (mode === 'missed') return pickDistinct(missedSpecs(bank, reviews), count);
 
   if (mode === 'mock') {
+    // `count` is the number of multiple-choice questions; the written part follows them.
     const out: QuestionSpec[] = [];
     for (const [kind, share] of Object.entries(MOCK_MIX)) {
       const ofKind = shuffled(mcq.filter((s) => s.kind === kind), random);
-      out.push(...pickDistinct(ofKind, Math.round(share * count), new Set(out.map(subject))));
+      out.push(...pickDistinct(ofKind, Math.round(share! * count), new Set(out.map(subject))));
     }
     const rest = shuffled(mcq.filter((s) => !out.includes(s)), random);
     out.push(...pickDistinct(rest, count - out.length, new Set(out.map(subject))));
-    return shuffled(out.slice(0, count), random);
+    const part1 = shuffled(out.slice(0, count), random);
+    // Hand-written questions read like the exam's; generated ones fill in if there are too few.
+    const written = theory.filter((s) => s.format === 'written');
+    const part2 = pickDistinct([...shuffled(written.filter((s) => s.authored), random), ...shuffled(written.filter((s) => !s.authored), random)], MOCK_WRITTEN);
+    return [...part1, ...part2];
   }
 
-  const pool = mode === 'written' ? bank.filter((s) => s.format === 'written') : mcq;
+  const pool =
+    mode === 'written'
+      ? theory.filter((s) => s.format === 'written')
+      : mode === 'map'
+        ? bank.filter((s) => s.kind === 'map')
+        : mode === 'tasting'
+          ? bank.filter((s) => s.kind === 'sat')
+          : mcq;
   const weak = new Map(weakAreas(bank, reviews).map((a) => [a.area, a.missRate]));
   const t = Date.parse(now);
   const level = (s: QuestionSpec) => {
