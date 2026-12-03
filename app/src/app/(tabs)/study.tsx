@@ -1,9 +1,12 @@
-// Study tab: theory topics from your notes, grouped by chapter, with study status.
+// Study tab: practice tests (adaptive, from the knowledge base), then the theory topics
+// from your notes, grouped by chapter, with study status.
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { missedSpecs, weakAreas } from '../../../../core/src/quizplan.ts';
 import { H1, Kicker } from '../../components';
 import { useData } from '../../data/DataProvider';
+import { useQuizData } from '../../quizData';
 import { Text } from '../../Text';
 import { colors, statusColors } from '../../theme';
 
@@ -12,6 +15,16 @@ const STATUS_LABEL = { seen: 'Seen', studied: 'Studied', mastered: 'Mastered' } 
 export default function Study() {
   const { content, statuses } = useData();
   const insets = useSafeAreaInsets();
+  const { bank, reviews } = useQuizData();
+  const missed = reviews ? missedSpecs(bank, reviews).length : 0;
+  const weak = reviews ? weakAreas(bank, reviews).filter((a) => a.answered >= 5 && a.missed > 0).slice(0, 3) : [];
+  const answered = reviews ? reviews.size : 0;
+  const tests = [
+    { mode: 'adaptive', title: 'Quick quiz', sub: '10 questions. Puts what you missed first, then what you have studied.' },
+    { mode: 'missed', title: missed ? `Missed questions (${missed})` : 'Missed questions', sub: missed ? 'Go through the ones you got wrong.' : 'None right now.' },
+    { mode: 'written', title: 'Written practice', sub: 'Three short-answer questions: explain cause and effect, then mark yourself.' },
+    { mode: 'mock', title: 'Mock exam', sub: '50 multiple-choice questions in 60 minutes; results at the end. Pass mark 55%.' },
+  ] as const;
   const chapters = new Map<string, typeof content.topics>();
   for (const t of content.topics ?? []) chapters.set(t.chapter, [...(chapters.get(t.chapter) ?? []), t]);
 
@@ -20,6 +33,34 @@ export default function Study() {
       <View style={{ paddingHorizontal: 4, gap: 4 }}>
         <H1 size={32}>Study</H1>
         <Text style={styles.muted}>Theory from your notes: the key points and the cause chains to learn for written answers.</Text>
+      </View>
+
+      <View style={{ gap: 8 }}>
+        <View style={{ paddingHorizontal: 4 }}>
+          <Kicker>TEST YOURSELF</Kicker>
+        </View>
+        {tests.map((t) => (
+          <Pressable
+            key={t.mode}
+            accessibilityRole="button"
+            disabled={t.mode === 'missed' && !missed}
+            onPress={() => router.push({ pathname: '/quiz', params: { mode: t.mode } })}
+            style={({ pressed }) => [styles.row, t.mode === 'missed' && !missed && { opacity: 0.55 }, pressed && { opacity: 0.85 }]}
+          >
+            <View style={{ flex: 1, gap: 3 }}>
+              <Text style={styles.title}>{t.title}</Text>
+              <Text style={styles.muted}>{t.sub}</Text>
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
+        ))}
+        <Text style={[styles.muted, { paddingHorizontal: 4 }]}>
+          {answered
+            ? weak.length
+              ? `Weakest so far: ${weak.map((a) => `${a.area} (${Math.round(a.missRate * 100)}% missed)`).join(', ')}.`
+              : `${answered} questions answered.`
+            : `${bank.length} questions, all built from the knowledge base.`}
+        </Text>
       </View>
 
       {chapters.size === 0 ? <Text style={styles.muted}>No topics yet.</Text> : null}
@@ -70,4 +111,5 @@ const styles = StyleSheet.create({
   meta: { fontSize: 12, color: colors.muted },
   dot: { width: 10, height: 10, borderRadius: 5 },
   status: { fontSize: 11, color: colors.muted },
+  chevron: { fontSize: 22, color: colors.muted },
 });
