@@ -35,7 +35,7 @@ export default {
     { factor: 'Post-fermentation maceration', effect: 'slow, gentle extraction', result: 'softer, rounder tannin' },
     { factor: 'Intense flavour and high tannin', effect: 'can take a lot of new oak', result: 'French barriques, typically 12–18 months; cedar and vanilla' },
     { factor: 'Can lack flesh on its own', effect: 'blended with Merlot (Shiraz in Australia)', result: 'softer, fruitier, fuller wine' },
-    { factor: 'Bordeaux Left Bank gravel', effect: 'late ripening succeeds even in cool, wet sites and years', result: 'up to about three-quarters of the blend in the finest Haut-Médoc' },
+    { factor: 'Bordeaux Left Bank gravel', effect: 'late ripening succeeds even in cool, wet sites and years', result: 'often three-quarters or more of the blend in the finest Haut-Médoc' },
     { factor: 'California’s most planted black grape; long hang time', effect: 'very ripe, concentrated cassis and new-oak spice', result: 'full-bodied wines that rival the world’s best; some now picked earlier for fresher blackcurrant' },
     { factor: 'Napa valley sides vs floor', effect: 'more tannin, less richness on the slopes', result: 'mountain Cabernet is firmer; Rutherford gives power, Alexander Valley softness' },
     { factor: 'Chile’s most planted grape', effect: 'very ripe black fruit, often herbaceous', result: 'simple to premium; blended with Merlot, Carmenère or Syrah' },

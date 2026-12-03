@@ -92,7 +92,7 @@ export default {
     { regionId: 'region:de-mosel', styleLevel: 1, style: 'Far north: steep south- and south-west-facing slopes above the river, where stony soils and light reflected off the water help ripening. Light body, very high acid, often medium-sweet; dry to sweet.', producers: [] },
     { regionId: 'region:de-rheingau', styleLevel: 2, style: 'Steep south-facing slopes on the north bank of the Rhine. Mostly dry, fuller than Mosel, ripe peach; humidity gives some of Germany’s best BA and TBA.', producers: [] },
     { regionId: 'region:de-nahe', styleLevel: 2, style: "Between Mosel and Rheingau in weight.", producers: [] },
-    { regionId: 'region:au-great-southern', styleLevel: 2, style: "Dry, lime, high acidity.", producers: [] },
+    { regionId: 'region:au-great-southern', styleLevel: 2, style: "Dry, floral, lime, high acidity.", producers: [] },
     { regionId: 'region:nz-canterbury', styleLevel: 2, style: "Waipara: off-dry to sweet, fresh.", producers: [] },
     { regionId: 'region:de-pfalz', styleLevel: 3, style: 'Sheltered by mountains to the west, dry and sunny, much like Alsace: dry, medium-bodied, riper Riesling.', producers: [] },
     { regionId: 'region:at-kamptal', styleLevel: 3, style: "Dry, structured, mineral.", producers: [] },

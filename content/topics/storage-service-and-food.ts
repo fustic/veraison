@@ -18,7 +18,7 @@ export default {
     {
       heading: 'Serving temperatures',
       points: [
-        'Sweet wines and sparkling: well chilled, about 6–10 °C.',
+        'Sparkling: well chilled, 6–10 °C. Sweet wines: well chilled, 6–8 °C.',
         'Light, aromatic and simple whites: 7–10 °C. Medium to full and oaked whites: 10–13 °C.',
         'Light reds (Beaujolais): about 13 °C, lightly chilled. Medium to full reds: 15–18 °C.',
         'Too cold hides aromas and makes tannins harsher; too warm makes alcohol stand out.',
@@ -28,7 +28,7 @@ export default {
       heading: 'Opening, decanting and faults',
       points: [
         'Decant to remove sediment (Vintage Port, old reds) or to let young wines breathe.',
-        'Open sparkling wine by holding the cork and turning the bottle, at an angle, with no pop.',
+        'Open sparkling wine by holding the cork and turning the bottle, at an angle, so the gas escapes with a gentle sigh rather than a pop.',
         'Faults: cork taint (TCA, musty wet cardboard), oxidation (brown, flat, nutty in a wine that should be fresh), reduction (rotten egg, cabbage), Brettanomyces (farmyard, plasters), volatile acidity (vinegar, nail polish).',
         'Keep opened wine with less air: stopper and fridge, inert gas or vacuum. Fortified wines like Madeira and Tawny last longest.',
       ],
@@ -37,7 +37,7 @@ export default {
       heading: 'Food and wine',
       points: [
         'Sweetness in food makes wine taste drier, more acidic and more bitter: the wine should be at least as sweet.',
-        'Umami (mushrooms, aged cheese, cured meat) makes wine taste more bitter, acidic and alcoholic and less fruity.',
+        'Umami (mushrooms, eggs, asparagus, aged and ripe soft cheeses, cured meat) makes wine taste more bitter, acidic and alcoholic and less fruity.',
         'Acidity and salt in food make wine taste softer, fuller and fruitier: high-acid wines suit acidic or salty dishes.',
         'Chilli heat increases the burn of alcohol, the bitterness of tannin and the sharpness of acidity: choose low alcohol, low tannin, some sweetness.',
         'Fat and oil are cut by acidity, and fat and protein soften the wine’s tannin; bitterness adds to bitterness.',

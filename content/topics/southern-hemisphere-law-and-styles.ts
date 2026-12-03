@@ -15,7 +15,7 @@ export default {
       points: [
         'DOs: six regional DOs, four matter (Coquimbo, Aconcagua, Central Valley, Southern Region), split into 13 main sub-regions that mostly follow valleys from the Andes to the sea; many contain several zones.',
         'Since 2012, optional terms by distance from the coast: Costa, Entre Cordilleras, Andes, added to the DO.',
-        'Reserva, Reserva Especial, Reserva Privada, Gran Reserva: loosely defined; mainly show a producer’s own range.',
+        'Reserva, Reserva Especial, Reserva Privada, Gran Reserva: defined only by a minimum alcohol level (and some oak ageing for Gran Reserva); they say little about quality and mainly show a producer’s own range.',
         'Two cooling forces: the Humboldt Current with wind and fog up the valleys, and cold air from the Andes at night. El Niño brings rain, La Niña drought.',
       ],
       causes: [{ factor: 'Climate changes with distance from the sea, not latitude', effect: 'coastal, central and Andean sites differ in one valley', result: 'the Costa / Entre Cordilleras / Andes terms' }],

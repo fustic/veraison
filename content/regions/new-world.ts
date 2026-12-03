@@ -667,7 +667,7 @@ export const chile: Region[] = [
       'DO (Denominación de Origen): six regional DOs, four matter (Coquimbo, Aconcagua, Central Valley, Southern Region)',
       '13 main sub-regions, mostly valleys running from the Andes to the Pacific; many contain several zones',
       'Costa / Entre Cordilleras / Andes (since 2012, optional, added to the DO)',
-      'Reserva, Reserva Especial, Reserva Privada, Gran Reserva (loosely defined)',
+      'Reserva, Reserva Especial, Reserva Privada, Gran Reserva (minimum alcohol, little about quality)',
     ],
   }),
   r({

@@ -30,7 +30,7 @@ export const france: Region[] = [
     radiusKm: 60,
     climate: { type: 'moderate', influence: 'maritime' },
     why: [
-      { factor: 'Gulf Stream', effect: 'long growing season, spring frost rare', result: 'ripening can run well into October' },
+      { factor: 'Gulf Stream', effect: 'long growing season, spring frost less common than inland (but 2017, 2021)', result: 'ripening can run well into October' },
       { factor: 'Atlantic rain and humidity all year', effect: 'poor flowering and fruit set, rot, dilution at harvest', result: 'strong vintage variation; top estates reduce it by rejecting unripe or rotten grapes' },
       { factor: 'Landes pine forest and coastal dunes to the west', effect: 'shelter from Atlantic storms', result: 'a moderate climate despite the ocean' },
       { factor: 'Blending varieties that flower and ripen at different times', effect: 'one frost or downpour cannot ruin the whole crop', result: 'almost all reds and most whites are blends' },
@@ -61,7 +61,7 @@ export const france: Region[] = [
     radiusKm: 15,
     soils: 'deep, free-draining gravel ridges along the estuary',
     why: [
-      { factor: 'Warm, well-drained gravel', effect: 'late-ripening Cabernet Sauvignon ripens, even in cool, wet years', result: 'up to about three-quarters Cabernet in the finest wines' },
+      { factor: 'Warm, well-drained gravel', effect: 'late-ripening Cabernet Sauvignon ripens, even in cool, wet years', result: 'often three-quarters or more Cabernet in the finest wines' },
       { factor: 'Cabernet-dominant blends, new oak', effect: 'grippy tannins when young', result: 'blackcurrant and cedar, long ageing potential' },
     ],
     principalGrapes: ['grape:cabernet-sauvignon', 'grape:merlot'],
@@ -576,7 +576,7 @@ export const france: Region[] = [
     centroid: [4.6, 46.1],
     radiusKm: 25,
     climate: { type: 'moderate', influence: 'continental' },
-    soils: 'granite hills in the north and west; alluvial plain of the Saône in the south and east',
+    soils: 'granite hills in the north and west; flatter, richer clay-limestone in the south',
     why: [
       { factor: 'Climate like the southern Mâconnais', effect: 'suits early-budding, early-ripening Gamay', result: 'fragrant raspberry and cherry, rarely more than medium tannin or body' },
       { factor: 'Gamay yields heavily if unmanaged; poor granite limits vigour', effect: 'smaller crops, more concentration', result: 'the best wines come from the granite hills' },
@@ -1013,7 +1013,7 @@ export const france: Region[] = [
     why: [
       { factor: 'Steep south-facing hill above Tain-l’Hermitage', effect: 'sun and shelter from cold north winds', result: 'the fullest-bodied, longest-lived Northern Rhône reds' },
       { factor: 'Named sites (lieux-dits) of different steepness and aspect', effect: 'subtly different wines', result: 'traditionally blended; some now bottled separately' },
-      { factor: 'Up to 15% Marsanne/Roussanne allowed in reds, rarely used', effect: 'instead made into white Hermitage', result: 'about a fifth of production is white, ageing to hazelnut' },
+      { factor: 'Up to 15% Marsanne/Roussanne allowed in reds, rarely used', effect: 'instead made into white Hermitage', result: 'a minority of production is white, ageing to hazelnut' },
     ],
     principalGrapes: ['grape:syrah'],
     otherGrapes: ['grape:marsanne', 'grape:roussanne'],
@@ -1162,7 +1162,7 @@ export const france: Region[] = [
     radiusKm: 100,
     climate: { type: 'warm', influence: 'mediterranean' },
     why: [
-      { factor: 'Summers over 30 °C, mild winters, little rain in the growing season', effect: 'ideal ripening; drought is the main risk', result: 'the least fungal disease in France (but occasional summer floods)' },
+      { factor: 'Summers over 30 °C, mild winters, little rain in the growing season', effect: 'ideal ripening; drought is the main risk', result: 'less fungal disease than most of France (but occasional summer floods)' },
       { factor: 'Inland foothills: cooler, poorer, well-drained soils', effect: 'slower ripening', result: 'the quality sites; Syrah prefers them, Grenache the warmth, Mourvèdre only the warmest' },
       { factor: 'Mistral and tramontane winds', effect: 'cool the east and west of the region', result: 'fresher wines in exposed sites' },
       { factor: 'Carignan: high tannin, acid and colour, but can lack fruit', effect: 'semi-carbonic maceration softens it; old vines on poor soils give quality', result: 'still allowed in every appellation, though much reduced' },
@@ -1447,7 +1447,7 @@ export const france: Region[] = [
     level: 'district',
     centroid: [0.2, 43.8],
     radiusKm: 50,
-    why: [{ factor: 'Ugni Blanc (once grown for Armagnac), made protectively', effect: 'high acid, light body', result: 'dry, light, green-apple IGP whites in large volume' }],
+    why: [{ factor: 'Ugni Blanc and Colombard (also distilled for Armagnac), made protectively', effect: 'high acid, light body', result: 'dry, light, green-apple IGP whites in large volume' }],
     principalGrapes: ['grape:trebbiano', 'grape:sauvignon-blanc'],
     labelTerms: ['IGP Côtes de Gascogne'],
   }),

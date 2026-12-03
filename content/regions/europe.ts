@@ -1483,7 +1483,7 @@ export const germany: Region[] = [
     radiusKm: 40,
     climate: { type: 'moderate', influence: 'continental' },
     why: [
-      { factor: 'An 80 km strip north of Alsace, east of the Haardt (the continuation of the Vosges)', effect: 'Germany’s driest region; water stress in hot years', result: 'reliably ripe grapes' },
+      { factor: 'An 80 km strip north of Alsace, east of the Haardt (the continuation of the Vosges)', effect: 'one of Germany’s driest regions; water stress in hot years', result: 'reliably ripe grapes' },
       { factor: 'Steep slopes west of Forst and Deidesheim (Mittelhaardt)', effect: 'the most established quality sites', result: 'ripe, fuller-bodied, mostly dry Riesling' },
       { factor: 'Black grapes just under 40%', effect: 'Dornfelder is second most planted; Spätburgunder rising', result: 'a growing name for reds' },
     ],
@@ -1518,7 +1518,7 @@ export const germany: Region[] = [
     climate: { type: 'cool', influence: 'continental' },
     soils: 'limestone and marl',
     why: [
-      { factor: 'Silvaner flowers and ripens early, so it is frost-prone', effect: 'planted in the warmest sites', result: 'a concentration it rarely reaches elsewhere' },
+      { factor: 'Silvaner buds and ripens early, so it is frost-prone', effect: 'planted in the warmest sites', result: 'a concentration it rarely reaches elsewhere' },
       { factor: 'South-facing slopes around Würzburg', effect: 'ripe Silvaner', result: 'dry, rich, often earthy wines in the flat Bocksbeutel flask' },
     ],
     principalGrapes: ['grape:silvaner', 'grape:muller-thurgau'],
@@ -1634,7 +1634,7 @@ export const austria: Region[] = [
     why: [
       { factor: 'A vast, shallow lake and wetlands: autumn mists over low-lying vineyards', effect: 'noble rot almost every year', result: 'botrytised sweet wines, often from Welschriesling' },
       { factor: 'Rust, west of the lake', effect: 'grapes at TBA ripeness', result: 'Ruster Ausbruch DAC' },
-      { factor: 'Neusiedlersee DAC', effect: 'reserved for Zweigelt', result: 'ripe, soft, bramble-fruited reds' },
+      { factor: 'Neusiedlersee DAC', effect: 'dry reds must be mainly Zweigelt; sweet whites also qualify', result: 'ripe, soft, bramble-fruited reds' },
     ],
     principalGrapes: ['grape:zweigelt', 'grape:welschriesling'],
     otherGrapes: ['grape:blaufrankisch', 'grape:chardonnay'],
