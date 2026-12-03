@@ -20,6 +20,8 @@ export interface McSpec {
   correct: string;
   /** Wrong answers, most plausible first. */
   pool: string[];
+  /** How many of `pool` are the plausible ones (neighbours); the rest are any wrong answer. */
+  near: number;
   explanation: string;
   /** Content the question is about: the first is the main subject (used for links). */
   about: string[];
@@ -104,6 +106,10 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
     return up.length ? up[up.length - 1]! : r;
   };
   const family = (r: Region) => [r, ...ancestors(r), ...descendants(r)];
+  // Grapes a question about r must not offer as wrong: those of r, the regions inside it and
+  // the regions it sits in, but not the whole country's list (that would leave only foreign
+  // grapes as wrong answers, which are too easy).
+  const ownGrapes = (r: Region) => new Set([r, ...ancestors(r).filter((a) => a.level !== 'country'), ...descendants(r)].flatMap((x) => [...grown(x)]));
   const grown = (r: Region) => new Set([...r.principalGrapes, ...r.otherGrapes]);
   const familyGrapes = (r: Region) => new Set(family(r).flatMap((x) => [...grown(x)]));
   const name = (id: string) => grapes.get(id)?.name ?? regions.get(id)?.name ?? id;
@@ -115,13 +121,14 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
   for (const r of subRegions) {
     const principal = r.principalGrapes.filter((g) => grapes.has(g));
     if (principal.length === 0 || principal.length > 3) continue;
-    const ruledOut = familyGrapes(r);
+    const ruledOut = ownGrapes(r);
     const home = country(r);
     for (const gid of principal.slice(0, 2)) {
       const g = grapes.get(gid)!;
       const sameColour = content.grapes.filter((x) => x.colour === g.colour && !ruledOut.has(x.id));
       const local = new Set(subRegions.filter((x) => country(x) === home).flatMap((x) => x.principalGrapes));
-      const pool = [...sameColour.filter((x) => local.has(x.id)), ...sameColour.filter((x) => !local.has(x.id))].map((x) => x.name);
+      const near = sameColour.filter((x) => local.has(x.id));
+      const pool = [...near, ...sameColour.filter((x) => !local.has(x.id))].map((x) => x.name);
       specs.push({
         id: `q:principal-grape:${r.id}:${gid}`,
         kind: 'principal-grape',
@@ -129,6 +136,7 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
         prompt: principal.length === 1 ? `What is the principal grape of ${r.name}?` : `Which of these is a principal grape of ${r.name}?`,
         correct: g.name,
         pool: uniq(pool),
+        near: near.length,
         explanation: `${r.name}: ${principal.map(name).join(', ')}${r.otherGrapes.length ? `; also ${r.otherGrapes.slice(0, 4).map(name).join(', ')}` : ''}.`,
         about: [r.id, gid],
         area: home.name,
@@ -151,6 +159,7 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
         prompt: `Which of these is best known for ${g.name}?`,
         correct: r.name,
         pool: uniq(pool),
+        near: 0,
         explanation: `${r.name} (${country(r).name}) is led by ${g.name}.${g.regions.find((x) => x.regionId === r.id) ? ` ${plain(g.regions.find((x) => x.regionId === r.id)!.style)}` : ''}`,
         about: [r.id, g.id],
         area: country(r).name,
@@ -177,6 +186,7 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
       prompt: `${r.name} lies within which wider region?`,
       correct: p.name,
       pool: uniq(pool),
+      near: 0,
       explanation: `${[r, ...ancestors(r)].map((x) => x.name).join(' › ')}.`,
       about: [r.id, p.id],
       area: country(r).name,
@@ -196,6 +206,7 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
         prompt: `${syn} is another name for which grape?`,
         correct: g.name,
         pool,
+        near: 0,
         explanation: `${g.name} is also called ${(g.synonyms ?? []).join(', ')}.`,
         about: [g.id],
         area: 'Grapes',
@@ -217,6 +228,7 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
       prompt: `Which ${g.colour} grape is this? ${own.map(plain).join('; ')}.`,
       correct: g.name,
       pool,
+      near: 0,
       explanation: `${g.name}: ${g.traits.map(plain).join('; ')}.`,
       about: [g.id],
       area: 'Grapes',
@@ -243,6 +255,7 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
         prompt: `Where would you expect to see “${term}” on a label?`,
         correct: r.name,
         pool: uniq([...sameCountry, ...pool].map((x) => x.name)),
+        near: uniq(sameCountry.map((x) => x.name)).length,
         explanation: raw === term ? `${term}: a term used in ${r.name}.` : `${raw}: used in ${r.name}.`,
         about: [r.id],
         area: country(r).name,
@@ -269,7 +282,8 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
     for (const c of grp.cards) {
       const correct = causeAnswer(c);
       const sameFactor = (x: CauseCard) => fold(plain(x.factor)) === fold(plain(c.factor));
-      const pool = uniq([...(byEntity.get(grp.id) ?? []), ...(byArea.get(grp.area) ?? [])].filter((x) => !sameFactor(x)).map(causeAnswer)).filter((x) => x !== correct);
+      const own = uniq((byEntity.get(grp.id) ?? []).filter((x) => !sameFactor(x)).map(causeAnswer)).filter((x) => x !== correct);
+      const pool = uniq([...own, ...(byArea.get(grp.area) ?? []).filter((x) => !sameFactor(x)).map(causeAnswer)]).filter((x) => x !== correct);
       if (pool.length < 3) continue;
       specs.push({
         id: `q:cause:${grp.id}:${hash(fold(plain(c.factor)))}`,
@@ -278,6 +292,7 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
         prompt: `${grp.title}${grp.heading ? ` (${grp.heading})` : ''}: what follows from “${plain(c.factor)}”?`,
         correct,
         pool,
+        near: own.length,
         explanation: `${plain(c.factor)} → ${correct}.`,
         about: grp.about,
         area: grp.area,
@@ -304,9 +319,10 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
 /** Turns a spec into a question: three wrong answers drawn from the most plausible ones. */
 export function makeQuestion(spec: QuestionSpec, random: () => number): Question {
   if (spec.format === 'written') return spec;
-  const top = spec.pool.slice(0, Math.max(6, Math.min(spec.pool.length, 10)));
+  // Neighbours when there are enough of them, otherwise any wrong answer (never the first
+  // few of a list in content order, which would make the same easy names come up).
+  const candidates = spec.near >= 3 ? spec.pool.slice(0, spec.near) : [...spec.pool];
   const wrong: string[] = [];
-  const candidates = [...top];
   while (wrong.length < 3 && candidates.length) wrong.push(candidates.splice(Math.floor(random() * candidates.length), 1)[0]!);
   const options = shuffle([spec.correct, ...wrong], random);
   return { ...spec, options, answer: options.indexOf(spec.correct) };
