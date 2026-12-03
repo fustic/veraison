@@ -84,7 +84,7 @@ export default {
         { factor: 'High altitude', effect: 'cooler, especially at night', result: 'fresh acidity in hot regions' },
         { factor: 'Cold ocean current and coastal fog', effect: 'cooler, slower ripening near the coast', result: 'cool-climate styles in warm countries' },
         { factor: 'Large diurnal range', effect: 'sugar builds by day, acid and aromas kept by night', result: 'ripe fruit with freshness' },
-        { factor: 'Mountain rain shadow', effect: 'dry, sunny, long growing season', result: 'full ripeness this far from the equator' },
+        { factor: 'Mountain rain shadow', effect: 'dry, sunny, long growing season', result: 'full ripeness far from the equator (Alsace)' },
         { factor: 'Cloud cover', effect: 'less sunlight, slower photosynthesis', result: 'slower ripening, fresher wines in warm regions' },
       ],
       links: ['region:ar-mendoza', 'region:de-mosel', 'region:cl-casablanca-valley', 'region:fr-alsace', 'region:za', 'region:us-california', 'topic:sweet-winemaking'],

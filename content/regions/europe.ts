@@ -24,7 +24,7 @@ export const italy: Region[] = [
       'DOCG: DOC rules plus stricter ones; usually bottled in the area',
       'IGP (PGI), usually shown as IGT',
       'Classico: from the original zone only',
-      'Riserva: higher alcohol and longer ageing than the minimum',
+      'Riserva: longer ageing than the minimum',
       'Superiore',
       'Passito / Appassimento',
     ],

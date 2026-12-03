@@ -15,7 +15,7 @@ export default {
         'PDO is DOP, but labels mostly show the traditional terms.',
         'DO: rules on grapes, viticulture and area.',
         'DOCa: a DO of at least 10 years’ standing can apply for promotion. Only two: Rioja and Priorat (DOQ, the Catalan form).',
-        'Vino de Pago (VP): a few single estates with high reputations; only their own grapes, made and aged on the estate. Most are in La Mancha.',
+        'Vino de Pago (VP): a few single estates with high reputations; only their own grapes, made and aged on the estate. Most are in Castilla-La Mancha, the wider region around La Mancha.',
         'PGI: Vino de la Tierra (VdlT); Castilla y León is the largest. No GI: Vino.',
       ],
       links: ['region:es', 'topic:wine-law-and-labelling', 'region:es-rioja', 'region:es-priorat'],

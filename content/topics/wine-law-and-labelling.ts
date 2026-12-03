@@ -39,7 +39,7 @@ export default {
         'France: AOC / AOP (PDO), IGP (PGI, e.g. Pays d’Oc), Vin de France. Burgundy adds Premier Cru and Grand Cru; Bordeaux uses classifications such as the 1855 Médoc Crus Classés.',
         'Italy: DOCG and DOC (PDO), IGT (PGI). Classico = the historic heart; Superiore = higher alcohol or stricter rules; Riserva = longer ageing.',
         'Spain: DOCa (Rioja, Priorat), DO, Vino de Pago (single estate) for PDO; Vino de la Tierra for PGI.',
-        'Germany: Qualitätswein and Prädikatswein (PDO), Landwein (PGI). Prädikat levels by grape sugar at harvest: Kabinett, Spätlese, Auslese, Beerenauslese, Trockenbeerenauslese, Eiswein.',
+        'Germany: Qualitätswein and Prädikatswein (PDO), Landwein (PGI). Prädikat levels by grape sugar at harvest: Kabinett, Spätlese, Auslese, Beerenauslese, Eiswein (same minimum sugar as Beerenauslese), Trockenbeerenauslese.',
         'Austria: DAC for regional typicity; Portugal: DOC and Vinho Regional; Hungary: OEM.',
       ],
       links: ['region:fr', 'region:it', 'region:es', 'region:de', 'region:at'],
@@ -84,7 +84,7 @@ export default {
       heading: 'Other label terms',
       points: [
         'Sweetness words: sec / trocken / seco (dry), demi-sec / halbtrocken / feinherb (off-dry to medium), moelleux, doux, dolce (sweet).',
-        '"Old vines", "Reserve" and "Estate" have no legal meaning in most countries.',
+        '"Reserve" and "Estate" have no legal meaning in most countries; exceptions include Spanish Reserva, Italian Riserva and South African Estate Wine.',
         'Organic and biodynamic claims need certification.',
       ],
     },

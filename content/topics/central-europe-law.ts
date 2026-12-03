@@ -14,7 +14,7 @@ export default {
       points: [
         'Deutscher Wein (no GI), Landwein (PGI), Qualitätswein (PDO). Almost all German wine is PDO.',
         'Qualitätswein must come from one of 13 winegrowing areas (Anbaugebiete), named on the label. Dry wines of every colour and quality level are often just Qualitätswein.',
-        'Prädikatswein is a step within Qualitätswein: higher minimum must weight, six levels. In rising order: Kabinett, Spätlese, Auslese, Beerenauslese, Eiswein, Trockenbeerenauslese.',
+        'Prädikatswein is a step within Qualitätswein: higher minimum must weight, six levels. In rising order: Kabinett, Spätlese, Auslese, Beerenauslese, Eiswein, Trockenbeerenauslese (Eiswein needs the same minimum sugar as Beerenauslese).',
         'Kabinett and Spätlese: dry to medium-sweet; Auslese: dry to sweet; BA, Eiswein, TBA: sweet only. Think of the levels as styles.',
       ],
       causes: [{ factor: 'Classification by must weight', effect: 'pickers pass through the vineyard several times', result: 'several Prädikat levels from one site in one year' }],

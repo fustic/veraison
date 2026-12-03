@@ -53,7 +53,7 @@ export default {
       points: [
         'Canopy management balances leaves and fruit: shoot thinning, leaf removal around the bunches, hedging.',
         'Leaf removal increases sun and airflow on grapes: better ripening, less rot, but sunburn risk in hot places.',
-        'Yield is set by vine density, pruning and green harvesting (cutting bunches before veraison).',
+        'Yield is set by vine density, pruning and green harvesting (cutting bunches before or around veraison).',
         'Very high yields usually dilute flavour; very low yields cost more but are not automatically better.',
       ],
       causes: [
