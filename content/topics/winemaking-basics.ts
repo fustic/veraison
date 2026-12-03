@@ -20,6 +20,19 @@ export default {
       causes: [{ factor: 'Ambient yeast', effect: 'many strains, slower start', result: 'more complex but riskier fermentation' }],
     },
     {
+      heading: 'Adjusting the must',
+      points: [
+        'Enrichment (chaptalisation): sugar (sucrose or RCGM) is added to the juice before or during fermentation so the yeast make more alcohol. It raises alcohol and body, not sweetness.',
+        'Used in cool regions and cool years when grapes cannot ripen enough; tightly limited by law, and not allowed at all in many warm regions.',
+        'Acidification (adding tartaric acid) is the warm-region counterpart; deacidification lowers acidity in cool years. In the EU a wine is not normally both enriched and acidified.',
+      ],
+      causes: [
+        { factor: 'Cool year, grapes short of sugar', effect: 'enrichment: sugar added before or during fermentation', result: 'more alcohol and body, still dry' },
+        { factor: 'Warm region, grapes short of acid', effect: 'acidification', result: 'fresher, better-balanced wine' },
+      ],
+      links: ['topic:climate-and-weather', 'topic:white-winemaking'],
+    },
+    {
       heading: 'Oxygen and sulfur dioxide',
       points: [
         'Protective winemaking keeps oxygen out (inert gas, cool temperatures, SO₂) to keep fresh primary fruit.',
@@ -53,10 +66,16 @@ export default {
       heading: 'Lees, MLC and blending',
       points: [
         'Lees are dead yeast; long contact adds texture and bready or creamy flavours; stirring (bâtonnage) strengthens the effect.',
+        'Gross lees: the heavy deposit that settles within a day or so of fermentation (dead yeast, grape fragments). Usually racked off quickly, as they can give off-flavours such as rotten egg (reduction).',
+        'Fine lees: smaller particles that settle slowly. Wine can stay on them for months (sur lie), gaining texture and bready notes, and they help protect it from oxygen.',
         'Malolactic conversion: bacteria turn sharp malic acid into softer lactic acid, adding buttery notes. Standard for reds, a choice for whites.',
         'Blending improves balance, complexity and consistency: varieties, sites, vintages, vessels. Brands blend each vintage so they taste the same every year.',
       ],
-      causes: [{ factor: 'Malolactic conversion', effect: 'malic becomes lactic acid', result: 'softer acidity, buttery notes' }],
+      causes: [
+        { factor: 'Malolactic conversion', effect: 'malic becomes lactic acid', result: 'softer acidity, buttery notes' },
+        { factor: 'Gross lees left too long', effect: 'reductive off-flavours', result: 'wine racked off them soon after fermentation' },
+        { factor: 'Months on fine lees', effect: 'texture, bready notes, protection from oxygen', result: 'rounder, more complex whites (Muscadet sur lie, Burgundy)' },
+      ],
     },
     {
       heading: 'Clarification, stabilisation and bottling',

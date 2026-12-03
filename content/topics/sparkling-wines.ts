@@ -84,12 +84,14 @@ export default {
       links: ['region:au-tasmania', 'region:au-yarra-valley', 'region:au-riverina', 'region:nz-marlborough', 'region:za', 'region:us-los-carneros', 'region:us-anderson-valley'],
     },
     {
-      heading: 'Franciacorta and England',
+      heading: 'Franciacorta, Trento and England',
       points: [
-        'Franciacorta: traditional method in Lombardy; riper and rounder than Champagne; Satèn is a softer, lower-pressure style.',
+        'Franciacorta: traditional method in Lombardy; riper and rounder than Champagne. Main grapes Chardonnay and Pinot Noir, with some Pinot Bianco.',
+        'Franciacorta Satèn: white grapes only (Chardonnay, with Pinot Bianco), lower pressure (under 5 atmospheres) and Brut only, so it is softer and creamier; at least 24 months on its lees.',
+        'Trento DOC (Trentodoc): traditional-method sparkling from the mountain vineyards of Trentino, mostly Chardonnay with some Pinot Noir; altitude keeps high acidity. At least 15 months on lees (24 for vintage, 36 for Riserva).',
         'England: chalk soils and a cool climate close to Champagne’s; high-acid traditional-method wines from the three Champagne grapes.',
       ],
-      links: ['region:it-franciacorta', 'region:gb-england'],
+      links: ['region:it-franciacorta', 'region:it-trentino', 'region:gb-england'],
     },
   ],
   verified: false,

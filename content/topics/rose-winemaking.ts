@@ -6,7 +6,7 @@ export default {
   id: 'topic:rose-winemaking',
   title: 'Rosé winemaking',
   chapter: 'Winemaking',
-  summary: 'Black grapes with only brief skin contact, or a dash of red in white. Three methods; oak is rarely used.',
+  summary: 'Black grapes with only brief skin contact, or a dash of red in white. Four methods: direct pressing, short maceration, saignée and blending; oak is rarely used.',
   sections: [
     {
       heading: 'Direct pressing',
@@ -26,6 +26,18 @@ export default {
         { factor: 'Longer time on the skins', effect: 'more colour, flavour and tannin', result: 'deeper, fuller rosé' },
         { factor: 'Cool fermentation off the skins', effect: 'keeps volatile fruit aromas', result: 'fresh, fruity rosé' },
       ],
+    },
+    {
+      heading: 'Saignée (bleeding)',
+      points: [
+        'Some juice is drawn off (“bled”) from a tank of crushed black grapes early in a red maceration and fermented separately as rosé.',
+        'The rosé is often a by-product: the red left in the tank has a higher ratio of skins to juice, so it becomes deeper and more concentrated.',
+        'Saignée rosés tend to be deeper in colour and fuller than direct-press rosés.',
+      ],
+      causes: [
+        { factor: 'Juice bled off a red fermentation tank', effect: 'more skins per litre of juice left behind', result: 'a more concentrated red, plus a deeper, fuller rosé' },
+      ],
+      links: ['topic:red-winemaking'],
     },
     {
       heading: 'Blending',

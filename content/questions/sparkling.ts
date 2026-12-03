@@ -917,6 +917,36 @@ const questions: AuthoredQuestion[] = [
     about: ['topic:sparkling-wines', 'region:es-catalunya', 'region:it-veneto-prosecco', 'region:it-piemonte-asti', 'grape:glera', 'grape:muscat'],
     verified: false,
   },
+  {
+    id: 'question:sparkling-saten-rules',
+    format: 'mcq',
+    prompt: 'What sets Franciacorta Satèn apart from other Franciacorta?',
+    answer: 'White grapes only, lower pressure and Brut only',
+    wrong: ['Black grapes only, made as a rosé', 'Tank method instead of the traditional method', 'A sweet style made by the Asti method', 'Aged on its lees for 6 months at most'],
+    explanation: 'Satèn uses only white grapes (Chardonnay with Pinot Bianco), has under 5 atmospheres of pressure and must be Brut, which makes it softer and creamier.',
+    about: ['topic:sparkling-wines', 'region:it-franciacorta'],
+    verified: false,
+  },
+  {
+    id: 'question:sparkling-trento',
+    format: 'mcq',
+    prompt: 'What is Trento DOC?',
+    answer: 'Traditional-method sparkling wine from Trentino’s mountain vineyards',
+    wrong: ['Tank-method sparkling Glera from the hills of Veneto', 'Sweet, low-alcohol sparkling Muscat from Piemonte', 'Lightly sparkling red Lambrusco from Emilia-Romagna', 'Traditional-method sparkling from Lombardy’s lakeside hills'],
+    explanation: 'Trentodoc is made by the traditional method, mostly from Chardonnay; altitude keeps its acidity high. Lombardy’s lakeside traditional-method wine is Franciacorta.',
+    about: ['topic:sparkling-wines', 'region:it-trentino'],
+    verified: false,
+  },
+  {
+    id: 'question:sparkling-trento-lees',
+    format: 'mcq',
+    prompt: 'What is the minimum time on the lees for a non-vintage Trento DOC?',
+    answer: '15 months',
+    wrong: ['9 months', '6 months', '30 months', '3 months'],
+    explanation: 'Trento DOC needs at least 15 months on its lees, 24 for a vintage and 36 for a Riserva.',
+    about: ['topic:sparkling-wines', 'region:it-trentino'],
+    verified: false,
+  },
 ];
 
 export default questions;
