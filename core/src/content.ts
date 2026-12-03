@@ -129,6 +129,38 @@ export interface Topic {
   verified: boolean;
 }
 
+/**
+ * A practice question written by hand, in our own words, for what the generated questions
+ * (core/src/quiz.ts) cannot ask: processes, numbers, comparisons, service. Every fact must
+ * agree with the topics, grapes and regions it links to.
+ */
+export interface AuthoredMcq {
+  id: string; // question:dosage-sets-sweetness
+  format: 'mcq';
+  prompt: string;
+  answer: string;
+  /** Three or more wrong answers, each clearly wrong by our content; a quiz shows three. */
+  wrong: string[];
+  /** Why the answer is right, in a sentence or two. */
+  explanation: string;
+  /** grape:, region: or topic: ids it is about; the first is linked from the answer. */
+  about: string[];
+  verified: boolean;
+}
+
+/** A short written-answer question with marking points, like the exam's 25-mark questions. */
+export interface AuthoredWritten {
+  id: string;
+  format: 'written';
+  prompt: string;
+  /** One marking point each: what to address, and the model answer. */
+  points: { prompt: string; answer: string }[];
+  about: string[];
+  verified: boolean;
+}
+
+export type AuthoredQuestion = AuthoredMcq | AuthoredWritten;
+
 export interface ContentBundle {
   version: string;
   aromas: Aroma[];
@@ -136,4 +168,6 @@ export interface ContentBundle {
   regions: Region[];
   profiles: WineProfile[];
   topics: Topic[];
+  /** Hand-written practice questions (content/questions/). */
+  questions?: AuthoredQuestion[];
 }

@@ -9,7 +9,7 @@ import { getReviews, recordAnswer, schedule } from '../src/userdb/reviews.ts';
 import { bindAccount, pendingChanges } from '../src/userdb/sync.ts';
 import { openNodeDb, testDeps } from './nodeDb.ts';
 
-const bundle: ContentBundle = { version: 'test', aromas: content.aromas, grapes: content.grapes, regions: content.regions, profiles: content.profiles, topics: content.topics };
+const bundle: ContentBundle = { version: 'test', aromas: content.aromas, grapes: content.grapes, regions: content.regions, profiles: content.profiles, topics: content.topics, questions: content.questions };
 const bank = buildQuestionBank(bundle).filter(usable);
 const mcq = bank.filter((s): s is McSpec => s.format === 'mcq');
 
@@ -99,4 +99,14 @@ test('a mock exam is 50 multiple-choice questions across all kinds', () => {
   assert.equal(quiz.length, 50);
   assert.ok(quiz.every((s) => s.format === 'mcq'));
   assert.ok(new Set(quiz.map((s) => s.kind)).size >= 6);
+});
+
+test('hand-written questions join the bank with their wrong answers', () => {
+  const authored = bank.filter((s) => s.id.startsWith('q:question:'));
+  assert.equal(authored.length, (bundle.questions ?? []).length);
+  for (const s of authored) {
+    if (s.format !== 'mcq') continue;
+    const q = makeQuestion(s, rng(2));
+    assert.ok(q.format === 'mcq' && q.options.includes(s.correct));
+  }
 });

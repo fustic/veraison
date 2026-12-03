@@ -49,14 +49,17 @@ export function missedSpecs(bank: readonly QuestionSpec[], reviews: ReadonlyMap<
     .sort((a, b) => reviews.get(b.id)!.lapses - reviews.get(a.id)!.lapses);
 }
 
+// Hand-written questions are closest to the exam, so they take a third of a mock paper
+// (as far as there are enough); the rest come from the generated kinds.
 const MOCK_MIX: Record<Exclude<QuestionKind, 'written'>, number> = {
-  cause: 0.34,
-  'principal-grape': 0.2,
-  'grape-region': 0.12,
-  'parent-region': 0.1,
-  'label-term': 0.1,
-  'grape-traits': 0.08,
-  synonym: 0.06,
+  authored: 0.34,
+  cause: 0.22,
+  'principal-grape': 0.14,
+  'grape-region': 0.08,
+  'parent-region': 0.07,
+  'label-term': 0.07,
+  'grape-traits': 0.05,
+  synonym: 0.03,
 };
 
 export function planQuiz(mode: QuizMode, input: PlanInput): QuestionSpec[] {
@@ -97,7 +100,7 @@ export function planQuiz(mode: QuizMode, input: PlanInput): QuestionSpec[] {
       return jitter / 15; // answered and not due: only as filler
     }
     const studiedBonus = [0, 10, 25, 15][level(s)]!;
-    return 20 + studiedBonus + (weak.get(s.area) ?? 0) * 30 + jitter;
+    return 20 + studiedBonus + (s.authored ? 12 : 0) + (weak.get(s.area) ?? 0) * 30 + jitter;
   };
   const ranked = pool.map((s) => ({ s, v: score(s) })).sort((a, b) => b.v - a.v).map((x) => x.s);
   return pickDistinct(ranked, count);

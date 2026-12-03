@@ -12,7 +12,7 @@ export default {
     {
       heading: 'Stopping the fermentation',
       points: [
-        'Fortification: grape spirit takes the wine to about 15–20% abv, which kills the yeast and rules out refermentation (Port); changes the wine’s whole balance.',
+        'Fortification: grape spirit raises the alcohol high enough to kill the yeast and rule out refermentation (Port ends up at 19–22% abv); changes the wine’s whole balance.',
         'High dose of SO₂ or chilling, then filter out the yeast. Keep yeast away afterwards or fermentation restarts.',
         'Used for premium German Kabinett and Spätlese, and sweet sparkling Asti.',
         'Very fine filters can also remove the yeast mid-fermentation: White Zinfandel (medium-sweet, 8–10% abv) is made this way.',

@@ -1,5 +1,8 @@
 // Everything the app knows, gathered in one place. Add new files to the lists below.
-import type { Grape, Region, Topic } from '../core/src/content.ts';
+import type { AuthoredQuestion, Grape, Region, Topic } from '../core/src/content.ts';
+import fortifiedQuestions from './questions/fortified.ts';
+import sparklingQuestions from './questions/sparkling.ts';
+import winemakingQuestions from './questions/winemaking.ts';
 import { aromas } from './aromas.ts';
 import { profiles } from './profiles.ts';
 import { austria, england, germany, greece, hungary, italy, portugal, spain } from './regions/europe.ts';
@@ -136,4 +139,6 @@ export const regions: Region[] = [
   ...france, ...italy, ...spain, ...portugal, ...germany, ...austria, ...hungary, ...greece, ...england,
   ...usa, ...canada, ...chile, ...argentina, ...southAfrica, ...australia, ...newZealand,
 ];
+// Hand-written practice questions, by chapter.
+export const questions: AuthoredQuestion[] = [...winemakingQuestions, ...sparklingQuestions, ...fortifiedQuestions];
 export { aromas, profiles };

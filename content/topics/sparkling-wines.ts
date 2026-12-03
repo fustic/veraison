@@ -14,7 +14,7 @@ export default {
       points: [
         'Champagne (like Cava) need not state its PDO status on the label: you will not see “Appellation Champagne Contrôlée”.',
         'One appellation. Villages, not vineyards, carry cru status: 17 grand cru and 44 premier cru, with no stricter rules such as lower yields.',
-        'Five main sub-regions: Montagne de Reims, Vallée de la Marne, Côte des Blancs (near Reims and Épernay), Côte de Sézanne (about 30 km south-west of Épernay), Côte des Bar (over 100 km south-east).',
+        'Five main sub-regions: Montagne de Reims, Vallée de la Marne, Côte des Blancs (the first three around Reims and Épernay; the Côte des Blancs just south of Épernay), Côte de Sézanne (about 30 km south-west of Épernay), Côte des Bar (over 100 km south-east).',
         'Cool continental: winter freeze, spring frost, rain and cloud; even in hot years sugar stays low and acid high. Vineyards on slopes to reduce frost; chalk drains yet holds water.',
         'Chardonnay (Côte des Blancs, Sézanne): light, high-acid, floral, citrus. Pinot Noir (Montagne de Reims, Côte des Bar): body and backbone. Meunier (Vallée de la Marne): buds late, avoiding frost; fruity, for young-drinking wines.',
       ],
@@ -37,7 +37,7 @@ export default {
       heading: 'Crémant, Saumur and Vouvray',
       points: [
         'Crémant: traditional-method French appellations, chiefly Crémant d’Alsace, de Bourgogne and de Loire; at least 9 months on lees; usually the region’s still-white grapes (in Alsace no Muscat or Gewurztraminer, but Chardonnay is allowed).',
-        'The Loire is France’s second sparkling centre. Saumur: Chenin Blanc, Chardonnay and Cabernet Franc in the best wines; rosé from Cabernet Franc. Vouvray: more sparkling than still, nearly all Chenin.',
+        'The Loire is France’s second sparkling centre. Saumur: Chenin Blanc, Chardonnay and Cabernet Franc in the best wines; rosé mainly from Cabernet Franc. Vouvray: more sparkling than still, nearly all Chenin.',
         'Chenin’s high acidity suits sparkling; its autolytic notes lean smoky and toasty rather than bready. Both appellations: traditional method, at least 9 months on lees.',
       ],
       links: ['region:fr-alsace', 'region:fr-burgundy', 'region:fr-loire-saumur', 'region:fr-loire-vouvray', 'grape:chenin-blanc'],

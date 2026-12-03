@@ -10,7 +10,7 @@
 
 import type { CauseCard, ContentBundle, Grape, Region } from './content.ts';
 
-export type QuestionKind = 'principal-grape' | 'grape-region' | 'parent-region' | 'synonym' | 'grape-traits' | 'label-term' | 'cause' | 'written';
+export type QuestionKind = 'authored' | 'principal-grape' | 'grape-region' | 'parent-region' | 'synonym' | 'grape-traits' | 'label-term' | 'cause' | 'written';
 
 export interface McSpec {
   id: string;
@@ -27,6 +27,8 @@ export interface McSpec {
   about: string[];
   /** Where it belongs for "weak areas": a country, "Grapes" or a topic chapter. */
   area: string;
+  /** Written by hand (content/questions/) rather than generated. */
+  authored?: boolean;
 }
 
 export interface WrittenPoint {
@@ -44,6 +46,7 @@ export interface WrittenSpec {
   points: WrittenPoint[];
   about: string[];
   area: string;
+  authored?: boolean;
 }
 
 export type QuestionSpec = McSpec | WrittenSpec;
@@ -115,6 +118,26 @@ export function buildQuestionBank(content: ContentBundle): QuestionSpec[] {
   const name = (id: string) => grapes.get(id)?.name ?? regions.get(id)?.name ?? id;
 
   const specs: QuestionSpec[] = [];
+
+  // Hand-written questions first. Ids get the q: prefix the answer history uses.
+  const topicById = new Map(content.topics.map((t) => [t.id, t]));
+  const areaOf = (id: string | undefined): string => {
+    if (!id) return 'Theory';
+    const t = topicById.get(id);
+    if (t) return t.chapter;
+    const r = regions.get(id);
+    if (r) return country(r).name;
+    return 'Grapes';
+  };
+  for (const q of content.questions ?? []) {
+    const base = { id: `q:${q.id}`, about: q.about, area: areaOf(q.about[0]), authored: true };
+    if (q.format === 'mcq') {
+      specs.push({ ...base, kind: 'authored', format: 'mcq', prompt: q.prompt, correct: q.answer, pool: q.wrong, near: q.wrong.length, explanation: q.explanation });
+    } else {
+      specs.push({ ...base, kind: 'written', format: 'written', prompt: q.prompt, points: q.points });
+    }
+  }
+
   const subRegions = content.regions.filter((r) => r.level !== 'country');
 
   // A. What is (one of) the principal grape(s) of a region?

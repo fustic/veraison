@@ -783,7 +783,7 @@ export const france: Region[] = [
     why: [
       { factor: 'High-acid Chenin and cool tuffeau cellars', effect: 'ideal for second fermentation and ageing', result: 'traditional-method Saumur Mousseux and Crémant de Loire' },
       { factor: 'Cabernet Franc reds', effect: 'light, fresh', result: 'often best young and lightly chilled' },
-      { factor: 'Sparkling Saumur: Chenin, Chardonnay and Cabernet Franc in the best wines; rosé from Cabernet Franc', effect: 'traditional method, at least 9 months on lees', result: 'Chenin gives smoky, toasty rather than bready autolysis' },
+      { factor: 'Sparkling Saumur: Chenin, Chardonnay and Cabernet Franc in the best wines; rosé mainly from Cabernet Franc', effect: 'traditional method, at least 9 months on lees', result: 'Chenin gives smoky, toasty rather than bready autolysis' },
     ],
     principalGrapes: ['grape:chenin-blanc', 'grape:cabernet-franc'],
     labelTerms: ['Saumur Mousseux', 'Crémant de Loire'],

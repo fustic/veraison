@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { ContentBundle, Range, StructureRanges } from '../core/src/content.ts';
 import { SCALES, type StructureField } from '../core/src/sat.ts';
-import { aromas, grapes, profiles, regions, topics } from '../content/index.ts';
+import { aromas, grapes, profiles, questions, regions, topics } from '../content/index.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'app', 'src', 'generated');
@@ -33,6 +33,7 @@ grapes.forEach((g) => register('grape', g.id, 'grape:'));
 regions.forEach((r) => register('region', r.id, 'region:'));
 profiles.forEach((p) => register('profile', p.id, 'profile:'));
 topics.forEach((t) => register('topic', t.id, 'topic:'));
+questions.forEach((q) => register('question', q.id, 'question:'));
 
 const has = (id: string) => ids.has(id);
 const pending = new Set<string>();
@@ -85,8 +86,24 @@ for (const t of topics) {
   }
 }
 
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+for (const q of questions) {
+  if (!q.prompt.trim()) errors.push(`${q.id}: empty prompt`);
+  if (!q.about.length) errors.push(`${q.id}: needs at least one grape:, region: or topic: id in about`);
+  q.about.forEach((id) => ref(`${q.id} about`, id, true));
+  if (q.format === 'mcq') {
+    const options = [q.answer, ...q.wrong].map(fold);
+    if (q.wrong.length < 3) errors.push(`${q.id}: needs at least three wrong answers`);
+    if (new Set(options).size !== options.length) errors.push(`${q.id}: an option appears twice (or a wrong answer equals the answer)`);
+    if (options.some((o) => !o)) errors.push(`${q.id}: empty option`);
+    if (!q.explanation.trim()) errors.push(`${q.id}: needs an explanation`);
+  } else if (q.points.length < 2 || q.points.some((p) => !p.prompt.trim() || !p.answer.trim())) {
+    errors.push(`${q.id}: a written question needs at least two complete marking points`);
+  }
+}
+
 if (pending.size) warnings.push(`Not written yet (shown as "coming soon"): ${[...pending].sort().join(', ')}`);
-const unverified = [...grapes, ...regions, ...profiles, ...topics].filter((x) => !x.verified).length;
+const unverified = [...grapes, ...regions, ...profiles, ...topics, ...questions].filter((x) => !x.verified).length;
 warnings.push(`${unverified} entries still marked verified: false — check them against your book.`);
 
 for (const w of warnings) console.warn(`warning: ${w}`);
@@ -96,12 +113,12 @@ if (errors.length) {
   process.exit(1);
 }
 
-const body = { aromas, grapes, regions, profiles, topics, pending: [...pending].sort() };
+const body = { aromas, grapes, regions, profiles, topics, questions, pending: [...pending].sort() };
 const version = createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12);
 const bundle: ContentBundle & { pending: string[] } = { version, ...body };
 
 console.log(
-  `ok: ${aromas.length} aromas, ${grapes.length} grapes, ${regions.length} regions, ${profiles.length} profiles, ${topics.length} topics (version ${version})`,
+  `ok: ${aromas.length} aromas, ${grapes.length} grapes, ${regions.length} regions, ${profiles.length} profiles, ${topics.length} topics, ${questions.length} questions (version ${version})`,
 );
 if (process.argv.includes('--check')) process.exit(0);
 
