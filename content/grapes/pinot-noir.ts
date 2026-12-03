@@ -83,7 +83,7 @@ export default {
     {
       regionId: 'region:us-willamette-valley',
       styleLevel: 3,
-      style: 'Cool, with a risk of autumn rain. Red and black cherry with earthy notes, between Burgundy and California in style.',
+      style: 'Cool, with a risk of autumn rain. Ripe red fruit (cherry, raspberry), high acidity, sometimes cinnamon spice and earthy notes; between Burgundy and California in style.',
       producers: ['The Eyrie Vineyards', 'Domaine Drouhin Oregon'],
     },
     {
@@ -111,7 +111,7 @@ export default {
     { regionId: 'region:za-walker-bay', styleLevel: 3, style: 'Hemel-en-Aarde: strong southerly sea breezes keep red fruit vibrant; Burgundian, earthy; some of the Cape’s best.', producers: [] },
     { regionId: 'region:us-los-carneros', styleLevel: 4, style: "Cool bay influence: bright, fresh.", producers: [] },
     { regionId: 'region:us-sta-rita-hills', styleLevel: 4, style: "Intense, ripe, high acid.", producers: [] },
-    { regionId: 'region:us-russian-river-valley', styleLevel: 5, style: "Ripe, rich black cherry, often new oak.", producers: [] },
+    { regionId: 'region:us-russian-river-valley', styleLevel: 5, style: "Ripe red and black cherry, fresh acidity from the fog; new oak common.", producers: [] },
     { regionId: 'region:us-santa-maria-valley', styleLevel: 4, style: 'Fog-cooled: concentrated fruit, high acidity.', producers: [] },
     { regionId: 'region:us-anderson-valley', styleLevel: 3, style: 'Very cool: still and sparkling.', producers: [] },
     { regionId: 'region:us-southern-oregon', styleLevel: 3, style: 'Cooler hillsides.', producers: [] },

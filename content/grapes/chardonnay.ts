@@ -85,7 +85,7 @@ export default {
     { regionId: 'region:us-los-carneros', styleLevel: 3, style: "Cool: crisp, also for sparkling.", producers: [] },
     { regionId: 'region:nz-gisborne', styleLevel: 4, style: "Warm and sunny: ripe tropical fruit.", producers: [] },
     { regionId: 'region:au-margaret-river', styleLevel: 4, style: "Ripe stone fruit, creamy texture, quality oak.", producers: [] },
-    { regionId: 'region:us-russian-river-valley', styleLevel: 4, style: "Ripe, rich, creamy; MLC and new oak common.", producers: [] },
+    { regionId: 'region:us-russian-river-valley', styleLevel: 4, style: "Ripe but fresh from the fog; MLC and new oak common, cooler sites more restrained.", producers: [] },
     { regionId: 'region:it-trentino', styleLevel: 2, style: 'Main white grape with Pinot Grigio; valley floor gives medium-bodied, ripe stone-fruit wines; also the base for Trento DOC sparkling.', producers: [] },
     { regionId: 'region:us-central-valley', styleLevel: 1, style: 'Very warm, dry, shut off from the sea by mountains; irrigated, high yields, labelled California: peach and pineapple, medium acid and body, any oak from chips or staves.', producers: [] },
     { regionId: 'region:us-napa-valley', styleLevel: 4, style: 'Floor: ripe tropical fruit; mountains: citrus, stone fruit, higher acidity.', producers: [] },

@@ -68,13 +68,13 @@ export default {
     {
       regionId: 'region:au-clare-valley',
       styleLevel: 2,
-      style: 'Altitude makes it moderate beside the warm Barossa: bone dry, high acidity, lime and lemon, sometimes petrol.',
+      style: 'Warm by day, but altitude and cold nights keep acidity: bone dry, high acidity, lime and lemon, sometimes petrol.',
       producers: [],
     },
     {
       regionId: 'region:au-eden-valley',
       styleLevel: 2,
-      style: 'Altitude makes it moderate beside the warm Barossa: bone dry, high acidity, lime and lemon, sometimes petrol.',
+      style: 'Hills above the warm Barossa; altitude makes it moderate: bone dry, high acidity, lime and lemon, sometimes petrol.',
       producers: [],
     },
     {
@@ -97,7 +97,7 @@ export default {
     { regionId: 'region:de-pfalz', styleLevel: 3, style: 'Sheltered by mountains to the west, dry and sunny, much like Alsace: dry, medium-bodied, riper Riesling.', producers: [] },
     { regionId: 'region:at-kamptal', styleLevel: 3, style: "Dry, structured, mineral.", producers: [] },
     { regionId: 'region:at-wachau', styleLevel: 3, style: "Dry, from Federspiel to rich Smaragd.", producers: [] },
-    { regionId: 'region:us-columbia-valley', styleLevel: 3, style: "Ripe, often off-dry.", producers: [] },
+    { regionId: 'region:us-columbia-valley', styleLevel: 3, style: "Ripe stone fruit; usually dry, some off-dry.", producers: [] },
     { regionId: 'region:ca-niagara-peninsula', styleLevel: 5, style: "Icewine: luscious, very high acidity.", producers: [] },
     { regionId: 'region:de-rheinhessen', styleLevel: 3, style: 'Rheinterrasse around Nierstein: some of Germany’s fullest-bodied Rieslings.', producers: [] },
     { regionId: 'region:us-anderson-valley', styleLevel: 3, style: 'Very cool: aromatic.', producers: [] },

@@ -17,7 +17,7 @@ export const usa: Region[] = [
     radiusKm: 1500,
     why: [
       { factor: 'AVAs are drawn by geography, not quality, and vary hugely in size', effect: 'from tiny Rutherford to the whole Central Coast; they can overlap and cross state lines', result: 'an AVA says where, not how good' },
-      { factor: 'Federal minimums for grape, vintage and AVA on the label; states may set their own', effect: 'rules differ by state', result: 'California and Oregon, for example, go further than federal law' },
+      { factor: 'Federal minimums for grape, vintage and AVA on the label; states may set their own', effect: 'rules differ by state', result: 'e.g. a California label needs 100% California grapes; Oregon sets higher varietal minimums' },
     ],
     labelTerms: [
       'AVA (American Viticultural Area): the US geographical indication',
@@ -123,7 +123,7 @@ export const usa: Region[] = [
     level: 'appellation',
     centroid: [-122.47, 38.5],
     radiusKm: 4,
-    why: [{ factor: 'Northern valley: among the warmest days; cool nights and air through the Chalk Hill gap', effect: 'very ripe fruit that keeps acidity', result: 'some of Napa’s most concentrated, full-bodied wines' }],
+    why: [{ factor: 'Northern valley: among the warmest days, with cool nights', effect: 'very ripe fruit that keeps acidity', result: 'some of Napa’s most concentrated, full-bodied wines' }],
     principalGrapes: ['grape:cabernet-sauvignon'],
     otherGrapes: ['grape:zinfandel', 'grape:syrah'],
   }),
@@ -470,7 +470,7 @@ export const usa: Region[] = [
     radiusKm: 60,
     climate: { type: 'moderate', influence: 'maritime' },
     why: [
-      { factor: 'West of the Cascades, south of Portland; Pacific breezes', effect: 'mostly dry season, long sunny days, cool nights', result: 'the largest concentration of Oregon’s wineries' },
+      { factor: 'West of the Cascades, south of Portland; Pacific breezes', effect: 'mostly dry summers with long sunny days and cool nights; autumn rain can threaten harvest', result: 'the largest concentration of Oregon’s wineries' },
       { factor: 'Pinot Noir is by far the main grape', effect: 'ripe red fruit with high acidity', result: 'a hint of cinnamon spice; Pinot Gris made fruity and dry' },
     ],
     principalGrapes: ['grape:pinot-noir', 'grape:pinot-gris'],
@@ -776,7 +776,7 @@ export const chile: Region[] = [
     centroid: [-71.2, -34.8],
     radiusKm: 150,
     climate: { type: 'warm', influence: 'mediterranean' },
-    why: [{ factor: 'Vast, warm, flat land from Santiago south to Itata', effect: 'grapes ripen easily', result: 'most of Chile’s vineyards; much inexpensive fruity Merlot and Chardonnay' }],
+    why: [{ factor: 'Vast, warm, flat land from Maipo south through Maule', effect: 'grapes ripen easily', result: 'most of Chile’s vineyards; much inexpensive fruity Merlot and Chardonnay' }],
     principalGrapes: ['grape:cabernet-sauvignon', 'grape:merlot', 'grape:carmenere', 'grape:chardonnay'],
     otherGrapes: ['grape:sauvignon-blanc', 'grape:syrah'],
   }),
@@ -1347,7 +1347,7 @@ export const australia: Region[] = [
     labelTerms: [
       'GI hierarchy: zones → regions → sub-regions',
       'Zones: states (South Australia) or groups of states (South Eastern Australia); rarely seen apart from Barossa',
-      'South Eastern Australia: super-zone covering SA, Victoria, NSW and Queensland, for multi-regional blends',
+      'South Eastern Australia: super-zone covering NSW, Victoria, Tasmania and SA (and part of Queensland), for multi-regional blends',
       'Regions: consistent qualities distinct from neighbours (Coonawarra, Clare Valley, Margaret River)',
       'Sub-regions: within one region; a region can sit in several zones (Eden Valley → Barossa → South Australia → South Eastern Australia)',
     ],
@@ -1804,7 +1804,7 @@ export const newZealand: Region[] = [
     climate: { type: 'moderate', influence: 'maritime' },
     soils: 'free-draining gravels (Gimblett Gravels)',
     why: [
-      { factor: 'East-coast estuary plain near Hastings and Napier: warmest main region, most sunshine; second in plantings to Marlborough', effect: 'varied soils, aspects and altitudes', result: 'many styles' },
+      { factor: 'East-coast estuary plain near Hastings and Napier: one of the warmest main regions, very sunny; second in plantings to Marlborough', effect: 'varied soils, aspects and altitudes', result: 'many styles' },
       { factor: 'Gimblett Gravels: well-drained, heat-storing gravel on the valley floor', effect: 'late black grapes ripen', result: 'famous Merlot–Cabernet blends; premium Syrah' },
     ],
     principalGrapes: ['grape:merlot', 'grape:cabernet-sauvignon', 'grape:syrah', 'grape:chardonnay'],
@@ -1870,7 +1870,7 @@ export const newZealand: Region[] = [
     level: 'appellation',
     centroid: [173.75, -41.5],
     radiusKm: 15,
-    why: [{ factor: 'By far the largest valley; side valleys to the south add aspects and altitudes', effect: 'long sunny days like Martinborough', result: 'Sauvignon Blanc that can show tropical fruit' }],
+    why: [{ factor: 'By far the largest valley; side valleys to the south add aspects and altitudes', effect: 'long sunny days and cool nights', result: 'Sauvignon Blanc that can show tropical fruit' }],
     principalGrapes: ['grape:sauvignon-blanc'],
     otherGrapes: ['grape:pinot-noir'],
   }),

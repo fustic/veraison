@@ -44,7 +44,7 @@ export default {
   ],
   regions: [
     { regionId: 'region:it-piemonte-langhe', styleLevel: 2, style: 'Langhe Nebbiolo: earlier drinking, lighter, from younger vines or lesser sites.', producers: [] },
-    { regionId: 'region:it-piemonte-barbaresco', styleLevel: 4, style: 'Slightly lower and warmer: a touch less tannic and more approachable than Barolo.', producers: ['Gaja', 'Produttori del Barbaresco', 'Bruno Giacosa'] },
+    { regionId: 'region:it-piemonte-barbaresco', styleLevel: 4, style: 'Slightly lower and warmer: similar acid and tannin to Barolo, often a little more approachable young.', producers: ['Gaja', 'Produttori del Barbaresco', 'Bruno Giacosa'] },
     { regionId: 'region:it-piemonte-barolo', styleLevel: 5, style: 'Full, very tannic, high acid; rose, tar and cherry; needs a decade.', producers: ['Giacomo Conterno', 'Bartolo Mascarello', 'Vietti'] },
   ],
   alsoGrownIn: ['Gattinara and Ghemme (Alto Piemonte)', 'Valtellina (Lombardy)', 'Australia', 'California'],

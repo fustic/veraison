@@ -29,7 +29,7 @@ export default {
       points: [
         'PDO (Protected Designation of Origin): smaller areas, stricter rules on grapes, yields, methods and ageing.',
         'PGI (Protected Geographical Indication): larger areas, more freedom (varieties, yields). The range is wide, from cheap high-volume wines to a few outstanding, expensive ones made outside the PDO rules.',
-        'Wine without a GI can show variety and vintage (e.g. Vin de France).',
+        'Wine without a GI can show variety and vintage but no region smaller than the country (e.g. Vin de France).',
         'If a vintage, variety or region is on the label, at least 85% of the wine must match.',
       ],
     },
@@ -71,8 +71,8 @@ export default {
         'Old vines (vieilles vignes, alte Reben): older vines give fewer grapes, often more concentrated and complex. Not legally defined, so the age behind the claim varies.',
         'Late Harvest: grapes left on the vine well past normal picking, so riper flavours and more sugar; the wine is fuller and more concentrated, and can be anything from dry to sweet.',
         'Botrytis / Noble Rot: grapes concentrated by noble rot; almost always sweet.',
-        'Icewine / Eiswein: grapes frozen on the vine and pressed frozen; concentrated sugar and acid, usually sweet.',
-        'Organic: grapes grown without most synthetic chemicals (certified).',
+        'Icewine / Eiswein: grapes frozen on the vine and pressed frozen; concentrated sugar and acid, always sweet.',
+        'Organic: grapes grown without synthetic fertilisers, herbicides or pesticides (certified).',
       ],
       causes: [
         { factor: 'Fewer grapes on old vines', effect: 'the vine’s resources go into a smaller crop', result: 'more concentrated, complex wine' },

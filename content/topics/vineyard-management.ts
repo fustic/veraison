@@ -67,7 +67,7 @@ export default {
         'Fungal: powdery mildew (oidium) and downy mildew (peronospora) attack leaves and fruit; grey rot (Botrytis) spoils bunches in damp weather; trunk diseases kill old vines.',
         'Controlled by sprays (copper and sulfur allowed in organics), canopy airflow and resistant varieties.',
         'Viruses spread by insects or nematodes; birds and animals eat fruit.',
-        'Integrated pest management: monitor and treat only when needed. Organic: no synthetic chemicals. Biodynamic: organic plus preparations and a calendar.',
+        'Integrated pest management: monitor and treat only when needed. Organic: no synthetic fertilisers, herbicides or pesticides (copper and sulfur allowed). Biodynamic: organic plus preparations and a calendar.',
       ],
       causes: [{ factor: 'Humid, warm weather', effect: 'fungal disease spreads', result: 'more spraying and careful canopy work' }],
     },

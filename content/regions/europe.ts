@@ -212,7 +212,7 @@ export const italy: Region[] = [
     climate: { type: 'moderate', influence: 'continental' },
     why: [
       { factor: 'North: Alpine foothills cooled by mountain air', effect: 'moderate continental climate', result: 'concentrated whites from the hills' },
-      { factor: 'South: flat plain near the Adriatic', effect: 'warm, maritime', result: 'simple, fruity, mostly white Friuli Grave' },
+      { factor: 'South and centre: flat, gravelly plain towards the Adriatic', effect: 'warmer, less hilly', result: 'simple, fruity, mostly white Friuli Grave' },
       { factor: 'Ponca (marl and sandstone) hillsides', effect: 'good drainage, low vigour', result: 'the best whites from Collio and Colli Orientali' },
       { factor: 'White grapes fermented on their skins (a local tradition)', effect: 'colour, tannin and texture', result: 'small volumes of premium orange wine' },
     ],
@@ -227,7 +227,7 @@ export const italy: Region[] = [
     level: 'appellation',
     centroid: [12.85, 45.98],
     radiusKm: 25,
-    why: [{ factor: 'Flat plain near the sea, higher yields', effect: 'ripe but less concentrated grapes', result: 'simple, fruity wines, mostly white' }],
+    why: [{ factor: 'Flat, gravelly central plain (grave = gravel), higher yields', effect: 'ripe but less concentrated grapes', result: 'simple, fruity wines, mostly white' }],
     principalGrapes: ['grape:pinot-gris', 'grape:friulano', 'grape:merlot'],
     labelTerms: ['DOC'],
   }),

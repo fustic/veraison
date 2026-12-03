@@ -39,8 +39,8 @@ export default {
         'Sweetness in food makes wine taste drier, more acidic and more bitter: the wine should be at least as sweet.',
         'Umami (mushrooms, aged cheese, cured meat) makes wine taste more bitter, acidic and alcoholic and less fruity.',
         'Acidity and salt in food make wine taste softer, fuller and fruitier: high-acid wines suit acidic or salty dishes.',
-        'Chilli heat increases the burn of alcohol and bitterness of tannin: choose low alcohol, low tannin, some sweetness.',
-        'Fat and oil are cut by acidity and softened by tannin; bitterness adds to bitterness.',
+        'Chilli heat increases the burn of alcohol, the bitterness of tannin and the sharpness of acidity: choose low alcohol, low tannin, some sweetness.',
+        'Fat and oil are cut by acidity, and fat and protein soften the wine’s tannin; bitterness adds to bitterness.',
         'Match intensity: delicate food with delicate wine, powerful with powerful.',
       ],
       causes: [

@@ -36,7 +36,7 @@ export default {
     { factor: 'Earlier picking, gentle extraction, some whole bunches, long post-fermentation maceration, 300–500 L older barrels', effect: 'lower alcohol, finer tannin, less oak flavour', result: 'restrained, elegant style' },
     { factor: 'Easily damaged by the mistral in the Southern Rhône', effect: 'needs trellising; struggles in the hottest sites', result: 'a supporting role for colour and tannin in Grenache blends' },
     { factor: 'Planted across California', effect: 'usually full-bodied and rich', result: 'some leaner, peppery styles from cooler sites' },
-    { factor: 'Australia’s main grape; hot Hunter and warm Barossa', effect: 'full, intensely fruity, earthy or spicy; leather with age', result: 'some now restrained by gentler extraction; cooler Geelong and Heathcote give peppery wines' },
+    { factor: 'Australia’s main grape; warm Barossa and McLaren Vale', effect: 'full, intensely fruity, earthy or spicy; leather with age (hot, humid Hunter gives lighter, earthy, medium-bodied Shiraz)', result: 'some now restrained by gentler extraction; cooler Geelong and Heathcote give peppery wines' },
     { factor: 'Chile', effect: 'cool coast and north (Elqui) light and peppery', result: 'hot Colchagua dense and full' },
     { factor: 'South Africa', effect: 'rich, high alcohol, ripe black fruit, earthy or meaty in heat', result: 'peppery from cooler sites' },
     { factor: 'Syrah or Shiraz on a New World label', effect: 'Syrah suggests the fresher, peppery style; Shiraz the riper, fuller one', result: 'a style clue outside France and Australia' },

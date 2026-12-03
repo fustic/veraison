@@ -26,7 +26,7 @@ export default {
       points: [
         'GIs: three broad regions (only Patagonia often seen), then provinces, departments and districts, and sometimes smaller GIs.',
         'A GI on the label means 100% of the grapes come from it.',
-        'Altitude is the cooling factor: most vineyards above 600 m, up to 3,000 m in Salta. Patagonia is the exception, cooled by latitude at about 200 m.',
+        'Altitude is the cooling factor: most vineyards above 600 m, over 3,000 m in parts of Salta. Patagonia is the exception, cooled by latitude at about 200 m.',
         'Desert oases irrigated from the Andes; parral pergolas shade grapes (still used for Torrontés); hail nets in Mendoza.',
       ],
       links: ['region:ar', 'region:ar-salta', 'region:ar-uco-valley', 'region:ar-patagonia', 'grape:malbec'],
